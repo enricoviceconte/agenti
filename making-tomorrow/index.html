@@ -92,6 +92,11 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:6px 0 14px;font-weigh
 .card-subtitle{font-size:14.5px;color:var(--steel);margin:10px 0 14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.chip{font-size:12px;color:#3e4f5d;background:#eef2f5;border-radius:30px;padding:4px 9px}
 .spacer{flex:1}.card-foot{display:flex;gap:8px;flex-wrap:wrap}
+.card-top.photo{height:210px;padding:0;background:#1d2b36}.card-top.photo:before{display:none}
+.card-top.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-top.photo .tag{position:absolute;top:14px;right:14px;box-shadow:0 2px 8px #0003}
+.portrait.photo{overflow:hidden;padding:0;height:190px}
+@media(max-width:640px){.portrait.photo{width:100%;height:220px}}.portrait.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .card-mat{font-size:13px;font-weight:700;color:var(--ok);margin:-8px 0 16px}
 .mats{display:grid;gap:8px}.mat{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafb}
 .mat-k{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);background:var(--pale);border-radius:8px;padding:5px 8px}
@@ -249,6 +254,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
     <div class="ff"><label for="f-version">Versione</label><input class="field" name="version" id="f-version" maxlength="30"></div>
     <div class="ff"><label for="f-status">Stato</label><select class="field" name="status" id="f-status"><option>In preparazione</option><option>Bozza</option><option>Pilota</option><option>Pubblicato</option></select></div>
     <div class="ff"><label for="f-icon">Simbolo</label><select class="field" name="icon" id="f-icon"></select></div>
+    <div class="ff"><label for="f-image">Ritratto (percorso dell'immagine)</label><input class="field" name="image" id="f-image" placeholder="ritratti/nome.jpg" maxlength="300"></div>
+    <div class="ff"><label for="f-imagepos">Inquadratura del ritratto</label><input class="field" name="imagePos" id="f-imagepos" placeholder="50% 25% (orizzontale verticale)" maxlength="30"></div>
     <div class="ff"><label for="f-style">Stile</label><input class="field" name="style" id="f-style" maxlength="120"></div>
     <div class="ff full"><label for="f-tags">Parole chiave (separate da virgola)</label><input class="field" name="tags" id="f-tags"></div>
     <div class="ff full"><label for="f-purpose">Missione *</label><textarea class="field" name="purpose" id="f-purpose" required></textarea></div>
@@ -319,6 +326,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
   "agents": [
     {
       "id": "matteo",
+      "image": "ritratti/matteo.jpg",
+      "imagePos": "46% 16%",
       "name": "Matteo",
       "academies": [
         "mame"
@@ -367,6 +376,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
     },
     {
       "id": "giulia",
+      "image": "ritratti/giulia.jpg",
+      "imagePos": "42% 18%",
       "name": "Giulia",
       "academies": [
         "mame"
@@ -421,6 +432,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
     },
     {
       "id": "vincenzo",
+      "image": "ritratti/vincenzo.jpg",
+      "imagePos": "25% 26%",
       "name": "Vincenzo",
       "academies": [
         "mame"
@@ -1230,7 +1243,7 @@ const seed=JSON.parse($('initial-data').textContent);
 const ACADS=Array.isArray(seed.academies)?seed.academies:[];
 const acadName=id=>(ACADS.find(a=>a.id===id)||{}).name||id;
 function validate(a){if(!a||typeof a!=='object')return null;const name=String(a.name||'').trim();if(!name)return null;
-  return{id:String(a.id||slug(name)).slice(0,100),name,role:String(a.role||''),subtitle:String(a.subtitle||''),category:String(a.category||'Altri ambiti'),academies:list(a.academies).filter(x=>ACADS.some(c=>c.id===x)),course:String(a.course||''),tags:list(a.tags).slice(0,12),icon:ICONS[a.icon]?a.icon:'spark',status:STATUSES.includes(a.status)?a.status:'Bozza',version:String(a.version||'0.1'),style:String(a.style||''),purpose:String(a.purpose||''),audience:String(a.audience||''),usage:String(a.usage||''),topics:list(a.topics),exercises:list(a.exercises),starters:list(a.starters),caution:String(a.caution||''),materials:mats(a.materials),prompt:String(a.prompt||'')};}
+  return{id:String(a.id||slug(name)).slice(0,100),name,role:String(a.role||''),subtitle:String(a.subtitle||''),category:String(a.category||'Altri ambiti'),academies:list(a.academies).filter(x=>ACADS.some(c=>c.id===x)),course:String(a.course||''),tags:list(a.tags).slice(0,12),icon:ICONS[a.icon]?a.icon:'spark',status:STATUSES.includes(a.status)?a.status:'Bozza',version:String(a.version||'0.1'),style:String(a.style||''),purpose:String(a.purpose||''),audience:String(a.audience||''),usage:String(a.usage||''),topics:list(a.topics),exercises:list(a.exercises),starters:list(a.starters),caution:String(a.caution||''),materials:mats(a.materials),image:/^\s*javascript:/i.test(a.image||'')?'':String(a.image||'').trim(),imagePos:/^[\d.% a-z-]{0,30}$/i.test(a.imagePos||'')?String(a.imagePos||''):'',prompt:String(a.prompt||'')};}
 function normalize(x){const arr=Array.isArray(x)?x:x&&x.agents;if(!Array.isArray(arr)||arr.length>1500)throw Error('Formato non valido: serve un oggetto con la proprietà "agents".');const out=arr.map(validate);if(out.some(a=>!a))throw Error('Ogni assistente deve avere almeno un nome.');const ids=new Set();for(const a of out){if(ids.has(a.id))throw Error('ID duplicato: '+a.id);ids.add(a.id);}return out;}
 const BASE=seed.updatedAt||'';
 const PUBLIC=(()=>{const b=seed.publicBase||'';if(/^https?:/.test(location.href)&&!/claude\.ai|claudeusercontent/.test(location.host))return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');return b;})();
@@ -1257,7 +1270,7 @@ function render(){fillCategories();renderAcads();const q=$('search').value.toLoc
   $('total-count').textContent=agents.length+(agents.length===1?' assistente':' assistenti');
   $('visible-count').textContent=res.length+(res.length===1?' risultato':' risultati');
   $('empty').hidden=res.length>0;
-  $('cards').innerHTML=res.map(a=>`<article class="card"><div class="card-top ${tone(a.icon)}"><div class="avatar">${icon(a.icon)}</div><span class="tag ${statusClass(a.status)}">${safe(a.status)}</span></div><div class="card-body"><span class="card-acad">${safe(a.academies.map(acadName).join(' · '))}</span><h3 class="card-title">${safe(a.name)}</h3><div class="card-cat">${safe(a.category)}</div>${a.role?`<div class="card-role">${safe(a.role)}</div>`:''}<p class="card-subtitle">${safe(a.subtitle)}</p><div class="chips">${a.tags.slice(0,4).map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div>${a.materials.length?`<div class="card-mat">${a.materials.length} ${a.materials.length===1?'materiale da scaricare':'materiali da scaricare'}</div>`:''}<div class="spacer"></div><div class="card-foot"><button class="btn sm" data-open="${safe(a.id)}">Apri la scheda →</button><button class="btn sm ghost" data-quick="${safe(a.id)}" ${a.prompt.trim()?'':'disabled title="DNA in preparazione"'}>⧉ Copia DNA</button></div></div></article>`).join('');}
+  $('cards').innerHTML=res.map(a=>`<article class="card"><div class="card-top ${tone(a.icon)}${a.image?' photo':''}">${a.image?`<img src="${safe(a.image)}" alt="Ritratto di ${safe(a.name)}" loading="lazy" style="object-position:${safe(a.imagePos||'50% 25%')}">`:`<div class="avatar">${icon(a.icon)}</div>`}<span class="tag ${statusClass(a.status)}">${safe(a.status)}</span></div><div class="card-body"><span class="card-acad">${safe(a.academies.map(acadName).join(' · '))}</span><h3 class="card-title">${safe(a.name)}</h3><div class="card-cat">${safe(a.category)}</div>${a.role?`<div class="card-role">${safe(a.role)}</div>`:''}<p class="card-subtitle">${safe(a.subtitle)}</p><div class="chips">${a.tags.slice(0,4).map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div>${a.materials.length?`<div class="card-mat">${a.materials.length} ${a.materials.length===1?'materiale da scaricare':'materiali da scaricare'}</div>`:''}<div class="spacer"></div><div class="card-foot"><button class="btn sm" data-open="${safe(a.id)}">Apri la scheda →</button><button class="btn sm ghost" data-quick="${safe(a.id)}" ${a.prompt.trim()?'':'disabled title="DNA in preparazione"'}>⧉ Copia DNA</button></div></div></article>`).join('');}
 
 function openOverlay(id){lastFocus=document.activeElement;$(id).hidden=false;document.body.style.overflow='hidden';$(id).querySelector('.close')?.focus();}
 function closeOverlay(id){$(id).hidden=true;if($('detail-overlay').hidden&&$('editor-overlay').hidden)document.body.style.overflow='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
@@ -1266,7 +1279,7 @@ function openDetail(id){current=agents.find(a=>a.id===id);if(!current)return;con
   $('detail-title').textContent=a.name;$('detail-subtitle').textContent=[a.category,a.role].filter(Boolean).join(' · ');
   $('detail-status').textContent=a.status;$('detail-status').className='tag '+statusClass(a.status);$('detail-message').textContent='';
   $('copy-prompt').disabled=!hasDNA;$('download-txt').disabled=!hasDNA;
-  $('detail-content').innerHTML=`<div class="d-layout"><div class="portrait ${tone(a.icon)}">${icon(a.icon)}</div><div>
+  $('detail-content').innerHTML=`<div class="d-layout"><div class="portrait ${tone(a.icon)}${a.image?' photo':''}">${a.image?`<img src="${safe(a.image)}" alt="Ritratto di ${safe(a.name)}" style="object-position:${safe(a.imagePos||'50% 25%')}">`:icon(a.icon)}</div><div>
     <div class="meta"><span><b>Academy:</b> ${safe(a.academies.map(acadName).join(', ')||'—')}</span><span><b>Versione:</b> ${safe(a.version)}</span>${a.style?`<span><b>Stile:</b> ${safe(a.style)}</span>`:''}</div>
     ${a.course?`<div class="blk"><strong>Percorso di riferimento</strong><p>${safe(a.course)}</p></div>`:''}
     <div class="blk"><strong>Missione</strong><p>${safe(a.purpose)}</p></div>
@@ -1302,7 +1315,7 @@ $('print-card').addEventListener('click',()=>{document.body.classList.add('print
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-detail'));
 $('edit-agent').addEventListener('click',()=>{if(!current)return;const id=current.id;closeOverlay('detail-overlay');openEditor(id);});
 
-const FIELDS=['name','role','category','course','style','subtitle','version','status','icon','purpose','audience','usage','caution','prompt'],LISTS=['topics','exercises','starters'];
+const FIELDS=['name','role','category','course','image','imagePos','style','subtitle','version','status','icon','purpose','audience','usage','caution','prompt'],LISTS=['topics','exercises','starters'];
 function openEditor(id){editing=id||null;const a=agents.find(x=>x.id===id);$('editor-title').textContent=a?'Modifica '+a.name:'Nuovo assistente';const f=$('editor-form');f.reset();
   const def={version:'0.1',status:'In preparazione',icon:'gear',style:'Da pari a pari: spiega, esemplifica, verifica, chiude con un report'};
   for(const k of FIELDS)f.elements.namedItem(k).value=a?(a[k]??''):(def[k]||'');
