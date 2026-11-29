@@ -1,0 +1,19 @@
+{
+  "name": "Making Tomorrow · Assistenti AI",
+  "short_name": "Making Tomorrow",
+  "description": "Catalogo degli assistenti AI della rete degli ITS Academy della Campania: un assistente per ogni percorso delle sette Academy.",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2e3c49",
+  "theme_color": "#1d2b36",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
