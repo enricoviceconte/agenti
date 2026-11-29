@@ -3,7 +3,7 @@
 // con la rete disponibile l'app scarica sempre la pagina aggiornata,
 // senza rete usa l'ultima copia salvata sul telefono.
 // Se cambi le icone o il manifest, aumenta il numero di VERSION.
-const VERSION = 'mt-v1';
+const VERSION = 'mt-v2';
 const SHELL = [
   './',
   './index.html',
@@ -32,7 +32,9 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
   // Pagina: prima la rete (così arrivano gli aggiornamenti), poi la copia salvata.
-  if (req.mode === 'navigate') {
+  const path = new URL(req.url).pathname;
+  const isPage = req.mode === 'navigate' && (path.endsWith('/') || path.endsWith('/index.html'));
+  if (isPage) {
     event.respondWith(
       fetch(req)
         .then(res => {
@@ -41,6 +43,19 @@ self.addEventListener('fetch', event => {
           return res;
         })
         .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Dispense e materiali: prima la rete (versione aggiornata), poi la copia salvata.
+  if (path.includes('/materiali/')) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

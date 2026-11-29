@@ -92,6 +92,12 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:6px 0 14px;font-weigh
 .card-subtitle{font-size:14.5px;color:var(--steel);margin:10px 0 14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.chip{font-size:12px;color:#3e4f5d;background:#eef2f5;border-radius:30px;padding:4px 9px}
 .spacer{flex:1}.card-foot{display:flex;gap:8px;flex-wrap:wrap}
+.card-mat{font-size:13px;font-weight:700;color:var(--ok);margin:-8px 0 16px}
+.mats{display:grid;gap:8px}.mat{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafb}
+.mat-k{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);background:var(--pale);border-radius:8px;padding:5px 8px}
+.mat-t{flex:1;min-width:0}.mat-t b{display:block;line-height:1.3}.mat-t span{font-size:13px;color:var(--muted)}
+.mat-b{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+@media(max-width:640px){.mat{flex-wrap:wrap}.mat-b{width:100%}}
 .empty{border:1px dashed #b9c4cd;background:#fff;padding:34px;text-align:center;border-radius:14px;color:var(--muted)}
 .band{background:#fff;border-block:1px solid var(--line)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
@@ -251,6 +257,7 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
     <div class="ff full"><label for="f-topics">Che cosa conosce (uno per riga)</label><textarea class="field" name="topics" id="f-topics"></textarea></div>
     <div class="ff full"><label for="f-exercises">Esercitazioni proposte (una per riga)</label><textarea class="field" name="exercises" id="f-exercises"></textarea></div>
     <div class="ff full"><label for="f-starters">Domande per cominciare (una per riga)</label><textarea class="field" name="starters" id="f-starters"></textarea></div>
+    <div class="ff full"><label for="f-materials">Dispense e materiali (uno per riga: Titolo | indirizzo | nota facoltativa)</label><textarea class="field" name="materials" id="f-materials" placeholder="Dal tecnigrafo all'intelligenza artificiale | materiali/matteo/dal-tecnigrafo.pdf | dispensa da leggere a casa&#10;Come si legge un disegno | https://www.youtube.com/watch?v=…"></textarea><div class="note">Per un file pubblicato con il catalogo basta il percorso, per esempio materiali/matteo/dispensa.pdf. Per un link esterno scrivi l'indirizzo completo.</div></div>
     <div class="ff full"><label for="f-caution">Limiti e avvertenze</label><textarea class="field" name="caution" id="f-caution"></textarea></div>
     <div class="ff full"><label for="f-prompt">DNA completo da copiare (lascia vuoto se è ancora in preparazione)</label>
       <div class="row"><button type="button" class="btn sm line" id="load-prompt">↑ Carica DNA da .txt</button><input type="file" id="prompt-file" class="hidden-input" accept=".txt,.md,text/plain,text/markdown"></div>
@@ -263,7 +270,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
 <script type="application/json" id="initial-data">{
   "schemaVersion": 3,
   "catalogName": "Making Tomorrow · Catalogo degli assistenti AI",
-  "updatedAt": "2026-11-26T03:30:00Z",
+  "updatedAt": "2026-11-29T18:30:00Z",
+  "publicBase": "https://enricoviceconte.github.io/agenti/making-tomorrow/",
   "academies": [
     {
       "id": "mame",
@@ -1216,19 +1224,26 @@ const icon=k=>(ICONS[k]||ICONS.spark)[1];
 const tone=k=>'c'+(ICONS[k]||ICONS.spark)[2];
 const slug=s=>(s||'assistente').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'assistente';
 const list=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean).slice(0,30):[];
+const mats=v=>Array.isArray(v)?v.map(m=>m&&typeof m==='object'?{title:String(m.title||'').trim(),url:String(m.url||'').trim(),note:String(m.note||'').trim()}:null).filter(m=>m&&m.title&&m.url&&!/^\s*javascript:/i.test(m.url)).slice(0,20):[];
 const statusClass=s=>s==='In preparazione'?'prep':s==='Pilota'?'pilot':s==='Pubblicato'?'pub':s==='Bozza'?'draft':'';
 const seed=JSON.parse($('initial-data').textContent);
 const ACADS=Array.isArray(seed.academies)?seed.academies:[];
 const acadName=id=>(ACADS.find(a=>a.id===id)||{}).name||id;
 function validate(a){if(!a||typeof a!=='object')return null;const name=String(a.name||'').trim();if(!name)return null;
-  return{id:String(a.id||slug(name)).slice(0,100),name,role:String(a.role||''),subtitle:String(a.subtitle||''),category:String(a.category||'Altri ambiti'),academies:list(a.academies).filter(x=>ACADS.some(c=>c.id===x)),course:String(a.course||''),tags:list(a.tags).slice(0,12),icon:ICONS[a.icon]?a.icon:'spark',status:STATUSES.includes(a.status)?a.status:'Bozza',version:String(a.version||'0.1'),style:String(a.style||''),purpose:String(a.purpose||''),audience:String(a.audience||''),usage:String(a.usage||''),topics:list(a.topics),exercises:list(a.exercises),starters:list(a.starters),caution:String(a.caution||''),prompt:String(a.prompt||'')};}
+  return{id:String(a.id||slug(name)).slice(0,100),name,role:String(a.role||''),subtitle:String(a.subtitle||''),category:String(a.category||'Altri ambiti'),academies:list(a.academies).filter(x=>ACADS.some(c=>c.id===x)),course:String(a.course||''),tags:list(a.tags).slice(0,12),icon:ICONS[a.icon]?a.icon:'spark',status:STATUSES.includes(a.status)?a.status:'Bozza',version:String(a.version||'0.1'),style:String(a.style||''),purpose:String(a.purpose||''),audience:String(a.audience||''),usage:String(a.usage||''),topics:list(a.topics),exercises:list(a.exercises),starters:list(a.starters),caution:String(a.caution||''),materials:mats(a.materials),prompt:String(a.prompt||'')};}
 function normalize(x){const arr=Array.isArray(x)?x:x&&x.agents;if(!Array.isArray(arr)||arr.length>1500)throw Error('Formato non valido: serve un oggetto con la proprietà "agents".');const out=arr.map(validate);if(out.some(a=>!a))throw Error('Ogni assistente deve avere almeno un nome.');const ids=new Set();for(const a of out){if(ids.has(a.id))throw Error('ID duplicato: '+a.id);ids.add(a.id);}return out;}
 const BASE=seed.updatedAt||'';
+const PUBLIC=(()=>{const b=seed.publicBase||'';if(/^https?:/.test(location.href)&&!/claude\.ai|claudeusercontent/.test(location.host))return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');return b;})();
+const absUrl=u=>{try{return new URL(u,PUBLIC||location.href).href;}catch(e){return u;}};
+const isFile=u=>!/^https?:/i.test(u)||u.startsWith(PUBLIC);
+const KINDS={pdf:'PDF',doc:'Documento',video:'Video',audio:'Audio',img:'Immagine',web:'Pagina web',zip:'Archivio'};
+const kindOf=u=>{const x=(u.split(/[?#]/)[0].split('.').pop()||'').toLowerCase();return x==='pdf'?'pdf':['doc','docx','odt','ppt','pptx','xls','xlsx'].includes(x)?'doc':['mp4','mov','webm'].includes(x)||/youtu\.?be|vimeo/.test(u)?'video':['mp3','m4a','wav'].includes(x)?'audio':['png','jpg','jpeg','webp','svg'].includes(x)?'img':x==='zip'?'zip':'web';};
+function dna(a){let t=a.prompt.trim();if(!t)return '';if(a.materials.length){t+='\n\nDISPENSE E MATERIALI\nQuesti materiali sono pubblicati dalla rete Making Tomorrow insieme a te. Quando sono utili alla sessione, proponili indicando il titolo e il link esatto riportato qui, con una riga che spieghi perché vale la pena leggerli o guardarli. Se ti chiedono una dispensa, rimanda a questi link. Non inventare altri titoli o link.\n'+a.materials.map(m=>'- '+m.title+(m.note?' ('+m.note+')':'')+': '+absUrl(m.url)).join('\n');}return t;}
 let agents=normalize(seed),current=null,editing=null,lastFocus=null;
 try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved&&saved.base===BASE)agents=normalize(saved.agents);}}catch(e){console.warn('Archivio locale non disponibile',e);}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({base:BASE,agents}));return true;}catch(e){notice('Il browser non ha potuto salvare le modifiche: scarica subito l’HTML aggiornato.');return false;}}
 const notice=s=>{$('manage-status').textContent=s;};
-const catalog=()=>({schemaVersion:3,catalogName:seed.catalogName,updatedAt:new Date().toISOString(),academies:ACADS,agents});
+const catalog=()=>({schemaVersion:3,catalogName:seed.catalogName,updatedAt:new Date().toISOString(),publicBase:seed.publicBase,academies:ACADS,agents});
 try{$('foot-date').textContent='Aggiornato al '+new Date(BASE).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
 
 for(const a of ACADS)$('academy-filter').add(new Option(a.name,a.id));
@@ -1242,7 +1257,7 @@ function render(){fillCategories();renderAcads();const q=$('search').value.toLoc
   $('total-count').textContent=agents.length+(agents.length===1?' assistente':' assistenti');
   $('visible-count').textContent=res.length+(res.length===1?' risultato':' risultati');
   $('empty').hidden=res.length>0;
-  $('cards').innerHTML=res.map(a=>`<article class="card"><div class="card-top ${tone(a.icon)}"><div class="avatar">${icon(a.icon)}</div><span class="tag ${statusClass(a.status)}">${safe(a.status)}</span></div><div class="card-body"><span class="card-acad">${safe(a.academies.map(acadName).join(' · '))}</span><h3 class="card-title">${safe(a.name)}</h3><div class="card-cat">${safe(a.category)}</div>${a.role?`<div class="card-role">${safe(a.role)}</div>`:''}<p class="card-subtitle">${safe(a.subtitle)}</p><div class="chips">${a.tags.slice(0,4).map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div><div class="spacer"></div><div class="card-foot"><button class="btn sm" data-open="${safe(a.id)}">Apri la scheda →</button><button class="btn sm ghost" data-quick="${safe(a.id)}" ${a.prompt.trim()?'':'disabled title="DNA in preparazione"'}>⧉ Copia DNA</button></div></div></article>`).join('');}
+  $('cards').innerHTML=res.map(a=>`<article class="card"><div class="card-top ${tone(a.icon)}"><div class="avatar">${icon(a.icon)}</div><span class="tag ${statusClass(a.status)}">${safe(a.status)}</span></div><div class="card-body"><span class="card-acad">${safe(a.academies.map(acadName).join(' · '))}</span><h3 class="card-title">${safe(a.name)}</h3><div class="card-cat">${safe(a.category)}</div>${a.role?`<div class="card-role">${safe(a.role)}</div>`:''}<p class="card-subtitle">${safe(a.subtitle)}</p><div class="chips">${a.tags.slice(0,4).map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div>${a.materials.length?`<div class="card-mat">${a.materials.length} ${a.materials.length===1?'materiale da scaricare':'materiali da scaricare'}</div>`:''}<div class="spacer"></div><div class="card-foot"><button class="btn sm" data-open="${safe(a.id)}">Apri la scheda →</button><button class="btn sm ghost" data-quick="${safe(a.id)}" ${a.prompt.trim()?'':'disabled title="DNA in preparazione"'}>⧉ Copia DNA</button></div></div></article>`).join('');}
 
 function openOverlay(id){lastFocus=document.activeElement;$(id).hidden=false;document.body.style.overflow='hidden';$(id).querySelector('.close')?.focus();}
 function closeOverlay(id){$(id).hidden=true;if($('detail-overlay').hidden&&$('editor-overlay').hidden)document.body.style.overflow='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
@@ -1258,6 +1273,7 @@ function openDetail(id){current=agents.find(a=>a.id===id);if(!current)return;con
     ${a.audience?`<div class="blk"><strong>Per chi è pensato</strong><p>${safe(a.audience)}</p></div>`:''}
     ${a.usage?`<div class="blk"><strong>Come si usa</strong><p>${safe(a.usage)}</p></div>`:''}</div></div>
     ${a.topics.length?`<h3>Che cosa conosce</h3><div class="chips">${a.topics.map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div>`:''}
+    ${a.materials.length?`<h3>Dispense e materiali</h3><p class="note">Da leggere da soli o in classe. Puoi aprirli, scaricarli o mandarne il link.</p><div class="mats">${a.materials.map((m,i)=>`<div class="mat"><span class="mat-k">${safe(KINDS[kindOf(m.url)])}</span><div class="mat-t"><b>${safe(m.title)}</b>${m.note?`<span>${safe(m.note)}</span>`:''}</div><div class="mat-b"><a class="btn sm" href="${safe(absUrl(m.url))}" target="_blank" rel="noopener"${isFile(m.url)&&kindOf(m.url)!=='web'?' download':''}>${isFile(m.url)&&kindOf(m.url)!=='web'?'↓ Scarica':'Apri ↗'}</a><button class="btn sm ghost" data-share="${i}">Invia il link</button></div></div>`).join('')}</div>`:''}
     ${a.exercises.length?`<h3>Esercitazioni proposte</h3><ol class="ex">${a.exercises.map(t=>`<li>${safe(t)}</li>`).join('')}</ol>`:''}
     ${a.starters.length?`<h3>Domande per cominciare</h3><p class="note">${hasDNA?'Il pulsante copia il DNA seguito dalla domanda: incolla tutto come primo messaggio.':'Disponibili per la copia quando il DNA sarà pubblicato.'}</p><div class="starters">${a.starters.map((t,i)=>`<div class="starter"><span>«${safe(t)}»</span><button class="btn sm ghost" data-starter="${i}" ${hasDNA?'':'disabled'}>⧉ DNA + domanda</button></div>`).join('')}</div>`:''}
     ${a.caution?`<div class="warning"><b>Attenzione.</b> ${safe(a.caution)}</div>`:''}
@@ -1274,13 +1290,14 @@ $('search').addEventListener('input',render);$('category').addEventListener('cha
 $('acads').addEventListener('click',e=>{const b=e.target.closest('[data-acad]');if(!b)return;const f=$('academy-filter');f.value=f.value===b.dataset.acad?'':b.dataset.acad;render();$('catalogo').scrollIntoView({behavior:'smooth'});});
 $('cards').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),q=e.target.closest('[data-quick]');
   if(o)openDetail(o.dataset.open);
-  if(q&&!q.disabled){const a=agents.find(x=>x.id===q.dataset.quick);if(a){const orig=q.textContent;copy(a.prompt).then(ok=>{q.textContent=ok?'Copiato ✓':'Apri la scheda';setTimeout(()=>q.textContent=orig,2400);});}}});
-$('detail-content').addEventListener('click',e=>{const b=e.target.closest('[data-starter]');if(!b||!current||b.disabled)return;const s=current.starters[+b.dataset.starter];copy(current.prompt.trim()+'\n\n---\n\n'+s).then(ok=>flash($('detail-message'),ok?'DNA e domanda copiati ✓ Incollali nella chat.':'Copia non riuscita: seleziona il testo a mano.'));});
+  if(q&&!q.disabled){const a=agents.find(x=>x.id===q.dataset.quick);if(a){const orig=q.textContent;copy(dna(a)).then(ok=>{q.textContent=ok?'Copiato ✓':'Apri la scheda';setTimeout(()=>q.textContent=orig,2400);});}}});
+$('detail-content').addEventListener('click',async e=>{const sh=e.target.closest('[data-share]');if(sh&&current){const m=current.materials[+sh.dataset.share];if(!m)return;const url=absUrl(m.url),text=m.title+' · consigliato da '+current.name+' (Making Tomorrow)';if(navigator.share){try{await navigator.share({title:m.title,text,url});return;}catch(err){if(err&&err.name==='AbortError')return;}}copy(text+'\n'+url).then(ok=>flash($('detail-message'),ok?'Link copiato ✓ Incollalo in WhatsApp o in una mail.':'Copia non riuscita: '+url));return;}
+  const b=e.target.closest('[data-starter]');if(!b||!current||b.disabled)return;const s=current.starters[+b.dataset.starter];copy(dna(current)+'\n\n---\n\n'+s).then(ok=>flash($('detail-message'),ok?'DNA e domanda copiati ✓ Incollali nella chat.':'Copia non riuscita: seleziona il testo a mano.'));});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOverlay(o.id);}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('editor-overlay').hidden)closeOverlay('editor-overlay');else if(!$('detail-overlay').hidden)closeOverlay('detail-overlay');}});
-$('copy-prompt').addEventListener('click',()=>{if(current&&current.prompt.trim())copy(current.prompt).then(ok=>flash($('detail-message'),ok?'DNA copiato negli appunti ✓':'Copia non riuscita: seleziona il testo a mano.'));});
-$('download-txt').addEventListener('click',()=>{if(current&&current.prompt.trim())download(slug(current.name)+'_dna_v'+slug(current.version)+'.txt',current.prompt);});
+$('copy-prompt').addEventListener('click',()=>{if(current&&current.prompt.trim())copy(dna(current)).then(ok=>flash($('detail-message'),ok?'DNA copiato negli appunti ✓':'Copia non riuscita: seleziona il testo a mano.'));});
+$('download-txt').addEventListener('click',()=>{if(current&&current.prompt.trim())download(slug(current.name)+'_dna_v'+slug(current.version)+'.txt',dna(current));});
 $('print-card').addEventListener('click',()=>{document.body.classList.add('print-detail');window.print();});
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-detail'));
 $('edit-agent').addEventListener('click',()=>{if(!current)return;const id=current.id;closeOverlay('detail-overlay');openEditor(id);});
@@ -1291,14 +1308,14 @@ function openEditor(id){editing=id||null;const a=agents.find(x=>x.id===id);$('ed
   for(const k of FIELDS)f.elements.namedItem(k).value=a?(a[k]??''):(def[k]||'');
   for(const k of LISTS)f.elements.namedItem(k).value=a?a[k].join('\n'):'';
   f.querySelectorAll('input[name=academies]').forEach(c=>c.checked=!!a&&a.academies.includes(c.value));
-  f.elements.namedItem('tags').value=a?a.tags.join(', '):'';$('editor-message').textContent='';countPrompt();openOverlay('editor-overlay');}
+  f.elements.namedItem('tags').value=a?a.tags.join(', '):'';f.elements.namedItem('materials').value=a?a.materials.map(m=>[m.title,m.url,m.note].filter(Boolean).join(' | ')).join('\n'):'';$('editor-message').textContent='';countPrompt();openOverlay('editor-overlay');}
 function countPrompt(){$('prompt-count').textContent=$('f-prompt').value.length.toLocaleString('it-IT')+' caratteri';}
 $('f-prompt').addEventListener('input',countPrompt);
 $('load-prompt').addEventListener('click',()=>$('prompt-file').click());
 $('prompt-file').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('file oltre 20 MB');const t=await file.text();if($('f-prompt').value.trim()&&!confirm('Sostituire il DNA presente con il contenuto di '+file.name+'?'))return;$('f-prompt').value=t;countPrompt();$('editor-message').textContent='Caricati '+t.length.toLocaleString('it-IT')+' caratteri. Ricorda di salvare.';}catch(err){$('editor-message').textContent='Errore: '+err.message;}finally{e.target.value='';}});
 $('create').addEventListener('click',()=>openEditor(null));
 $('editor-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,v=k=>f.elements.namedItem(k).value;const name=v('name').trim();if(!name){$('editor-message').textContent='Inserisci almeno il nome.';return;}
-  const orig=agents.find(a=>a.id===editing),data={id:orig?orig.id:slug(name)+'-'+String(Date.now()).slice(-5),tags:v('tags').split(',').map(x=>x.trim()).filter(Boolean),academies:[...f.querySelectorAll('input[name=academies]:checked')].map(c=>c.value)};
+  const orig=agents.find(a=>a.id===editing),data={id:orig?orig.id:slug(name)+'-'+String(Date.now()).slice(-5),tags:v('tags').split(',').map(x=>x.trim()).filter(Boolean),academies:[...f.querySelectorAll('input[name=academies]:checked')].map(c=>c.value),materials:v('materials').split('\n').map(l=>{const p=l.split('|').map(x=>x.trim());return{title:p[0],url:p[1],note:p.slice(2).join(' | ')};})};
   for(const k of FIELDS)data[k]=v(k);for(const k of LISTS)data[k]=v(k).split('\n');
   const a=validate(data);if(orig)agents[agents.indexOf(orig)]=a;else agents.push(a);const ok=persist();render();closeOverlay('editor-overlay');
   notice('Scheda «'+name+'» salvata'+(ok?' nel browser':'')+'. Per distribuirla scarica l’HTML aggiornato.');});
