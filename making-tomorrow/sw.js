@@ -3,7 +3,7 @@
 // con la rete disponibile l'app scarica sempre la pagina aggiornata,
 // senza rete usa l'ultima copia salvata sul telefono.
 // Se cambi le icone o il manifest, aumenta il numero di VERSION.
-const VERSION = 'mt-v3';
+const VERSION = 'mt-v4';
 const SHELL = [
   './',
   './index.html',
