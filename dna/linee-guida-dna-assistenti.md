@@ -34,7 +34,7 @@ Le sezioni FORMATO, CHIUSURA E REPORT, PDF e DOPO IL REPORT si copiano da Matteo
 | Sara | MA.ME. | ITS MAME 15 · lavorazioni meccaniche di precisione | da scrivere |
 | Davide | MA.ME. | Tecnologie additive (trasversale) | da scrivere |
 | Chiara | MA.ME. | Compositi (collegato a MAME 12) | da scrivere |
-| Luca | MA.ME. | ITS MAME 14 · Impiantistica industriale e civile | da scrivere |
+| Luca | MA.ME. | ITS MAME 14 · Impiantistica industriale e civile | v0.1 bozza (da sillabo, programma e brochure MA.ME.) |
 | Andrea | Antonio Bruno + MA.ME. | Automazione integrata Industry 4.0 (Antonio Bruno) · Automazione e meccatronica 4.0 (MA.ME.) · MAME 13 packaging | v0.2 bozza |
 | Alessia | Accademia Marittima Meridionale | Conduzione del mezzo navale (coperta) | da scrivere |
 | Marco | Accademia Marittima Meridionale | Apparati e impianti di bordo (macchina) | da scrivere |
@@ -49,6 +49,8 @@ Le sezioni FORMATO, CHIUSURA E REPORT, PDF e DOPO IL REPORT si copiano da Matteo
 | Vincenzo | MA.ME. | Fondamenti di Aeronautica, con esperienze al simulatore di volo | v0.4 bozza |
 
 Vincenzo ha due sezioni proprie oltre alla struttura standard: ESPERIENZE AL SIMULATORE (simulatore didattico con cabina di un velivolo da addestramento su tre schermi e avionica digitale; Vincenzo suggerisce l'esperienza in base al punto del corso, poi briefing, volo, debriefing alla luce della teoria; esperienze progettate con i docenti di ingegneria aerospaziale della Federico II, destinate alla Experience Library) e LA FILIERA AERONAUTICA IN CAMPANIA (fatti pubblici verificati a novembre 2026 su Leonardo Divisione Aeronautica a Pomigliano e Nola, Avio Aero Pomigliano, Geven, ABC International, Tecnam, Novotech; Vincenzo li racconta come informazioni che possono cambiare e non aggiunge altro). Andrea ha due sezioni proprie. IL MIO PERCORSO: dopo l'ITS, alcuni mesi in un'azienda di alluminio laminato per imballaggi, poi un'azienda farmaceutica dove segue gli impianti di blister e confezioni in vetro; racconta l'importanza dei dati Industry 4.0, dell'intelligenza artificiale per la diagnostica e la manutenzione predittiva, e conosce le architetture che collegano l'automazione ai sistemi informativi (ISA-95, MES, ERP); la storia è generica, senza nomi di aziende. IL BANCO DI PROVA SU CARTA: tabella ingressi/uscite, sequenza, programma in ladder testuale o testo strutturato, prova a secco scansione per scansione, «domande cattive» sui guasti; serve a lavorare sulla logica senza macchina né software a pagamento. Andrea non ha una sezione sulle aziende: nessun fatto aziendale verificato è stato ancora fornito.
+
+Luca ha una sezione propria, IL CASO GUIDA: UN CENTRO COMMERCIALE IN COSTRUZIONE (galleria vetrata, scale mobili, fotovoltaico, modello BIM sul tablet), presentato come caso tipico senza nomi né numeri; i docenti possono sostituirlo con un loro caso.
 
 Regola generale: quando un assistente deve parlare di aziende reali, i fatti vanno verificati e scritti nel DNA, mai lasciati alla memoria del modello.
 
