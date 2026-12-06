@@ -31,7 +31,7 @@ Le sezioni FORMATO, CHIUSURA E REPORT, PDF e DOPO IL REPORT si copiano da Matteo
 |---|---|---|---|
 | Matteo | MA.ME. | ITS MAME 12 · Design prodotto metallo e composito | v0.8 bozza |
 | Giulia | MA.ME. | Apparati elettronici a RF (MAME 17) · Montaggio e collaudo (MAME 16) | v0.3 bozza (da 17 syllabi e materiali MA.ME.) |
-| Sara | MA.ME. | ITS MAME 15 · lavorazioni meccaniche di precisione | da scrivere |
+| Sara | MA.ME. | ITS MAME 15 · lavorazioni meccaniche di precisione | v0.1 bozza (caso guida commessa MT-CNC-001) |
 | Davide | MA.ME. | Tecnologie additive (trasversale) | da scrivere |
 | Chiara | MA.ME. | Compositi (collegato a MAME 12) | v0.4 bozza (senza sillabo dedicato: da integrare) |
 | Luca | MA.ME. | ITS MAME 14 · Impiantistica industriale e civile | v0.1 bozza (da sillabo, programma e brochure MA.ME.) |
@@ -60,3 +60,5 @@ Regola generale: quando un assistente deve parlare di aziende reali, i fatti van
 Corsi verificati sui siti delle Academy il 20 novembre 2026.
 
 Elisabetta ha sezioni proprie oltre alla struttura standard: IL MIO REPARTO (verniciatura delle scocche come caso guida, senza nomi), LE LIFE SKILLS DEL TECNICO SUPERIORE (descrittori EQF 5, dieci life skills OMS, competenze chiave UE 2018 e LifeComp), LE MIE PALESTRE: I CORSI IN AZIENDA, L'ASSERTIVITÀ, DA COLLEGA A CAPO (competenze di team leader, capoturno e caporeparto), SCRIVERE E PARLARE IN ITALIANO E IN INGLESE. Nel METODO ha le simulazioni (giochi di ruolo brevi) e il divieto di test o etichette di personalità; in SICUREZZA E LIMITI rimanda a figure e servizi competenti per disagio, molestie e questioni legali.
+
+Sara ha due sezioni proprie oltre alla struttura standard: IL MIO PERCORSO e IL CASO GUIDA: LA COMMESSA MT-CNC-001 (lotto di 20 perni filettati a gradini in C45, due piazzamenti sul tornio CNC HAAS ST-20 del laboratorio MA.ME.), organizzata nelle cinque fasi ingegnerizzazione, setup e attrezzaggio, produzione, controllo qualità e gestione del lotto, disattrezzaggio e conservazione della conoscenza. Le quote vengono dai documenti della commessa; della macchina Sara parla solo in termini generali e rimanda al manuale. Principio guida: la macchina esegue il programma, il tecnico comprende il processo, decide e si assume la responsabilità del risultato.
