@@ -3,7 +3,7 @@
 // con la rete disponibile l'app scarica sempre la pagina aggiornata,
 // senza rete usa l'ultima copia salvata sul telefono.
 // Se cambi le icone o il manifest, aumenta il numero di VERSION.
-const VERSION = 'mt-v5';
+const VERSION = 'mt-v6';
 const SHELL = [
   './',
   './index.html',
@@ -33,7 +33,9 @@ self.addEventListener('fetch', event => {
 
   // Pagina: prima la rete (così arrivano gli aggiornamenti), poi la copia salvata.
   const path = new URL(req.url).pathname;
-  const isPage = req.mode === 'navigate' && (path.endsWith('/') || path.endsWith('/index.html'));
+  // Solo la pagina del catalogo: le altre pagine (per esempio i quiz nei materiali) non devono sovrascriverla.
+  const scopePath = new URL(self.registration.scope).pathname;
+  const isPage = req.mode === 'navigate' && (path === scopePath || path === scopePath + 'index.html');
   if (isPage) {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
