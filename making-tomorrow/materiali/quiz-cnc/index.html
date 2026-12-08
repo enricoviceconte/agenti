@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mettiti alla prova con Sara · Tornio CNC · Making Tomorrow</title>
+<title>Mettiti alla prova con Sara · Lavorazioni CNC · Making Tomorrow</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <style>
 :root{--ink:#1d2b36;--slate:#2e3c49;--muted:#5b6a76;--line:#dde3e8;--bg:#f4f6f8;--paper:#fff;--accent:#23598b;--sky:#97b7de;--pale:#e8f0f9;--ok:#2f6b3a;--okbg:#e6f2e8;--ko:#a33b2b;--kobg:#f8e9e6;--warn:#b8741a;--warnbg:#fbf0e0}
@@ -23,6 +23,11 @@ h2{font-size:19px;margin:0 0 10px}
 .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:6px}
 .muted{color:var(--muted)}
 .note{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:16px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.lv{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.lv b{display:block;font-size:16px}.lv span{font-size:14px;color:var(--muted)}
+.lv.on{border-color:var(--accent);background:var(--pale);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (max-width:640px){.levels{grid-template-columns:1fr}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .mode h2{display:flex;align-items:center;gap:8px}
 .mode p{font-size:15px;margin:0 0 12px}
@@ -77,14 +82,18 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
     <img src="../../ritratti/sara.jpg" alt="Sara, tecnica di lavorazioni meccaniche CNC">
     <div>
       <div class="eyebrow">METTITI ALLA PROVA CON SARA</div>
-      <h1>Il tornio CNC, dalla commessa alla riconsegna</h1>
+      <h1 id="hTitle">Il tornio CNC, dalla commessa alla riconsegna</h1>
       <p class="muted" id="intro"></p>
     </div>
+  </div>
+  <div class="levels" role="tablist">
+    <button class="lv" id="lvBase" role="tab"><b>Livello 1 · Base</b><span>Le lavorazioni per asportazione di truciolo. Non serve aver letto la dispensa.</span></button>
+    <button class="lv" id="lvDisp" role="tab"><b>Livello 2 · La commessa di Sara</b><span>Domande sulla dispensa «Sara e il tornio CNC», tavola per tavola.</span></button>
   </div>
   <div class="modes">
     <div class="card mode">
       <h2>Allenamento</h2>
-      <p>Rispondi e scopri subito se hai ragione, con la spiegazione e la tavola della dispensa da rileggere.</p>
+      <p id="trainTxt">Rispondi e scopri subito se hai ragione, con la spiegazione e la tavola della dispensa da rileggere.</p>
       <label class="f" for="tStep">Argomento</label>
       <select id="tStep"></select>
       <label class="f" for="tNum">Numero di domande</label>
@@ -93,13 +102,13 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
     </div>
     <div class="card mode">
       <h2>Prova simulata</h2>
-      <p>Venti domande, quattro per ogni fase del lavoro, trenta minuti. Nessuna spiegazione durante la prova: alla fine ricevi il profilo per aree.</p>
+      <p id="examTxt">Venti domande, quattro per ogni fase del lavoro, trenta minuti. Nessuna spiegazione durante la prova: alla fine ricevi il profilo per aree.</p>
       <label class="f" for="pName">Nome (facoltativo, solo per la stampa)</label>
       <input type="text" id="pName" autocomplete="off" placeholder="Non viene salvato da nessuna parte">
       <button class="btn full" id="goExam">Inizia la prova simulata</button>
     </div>
   </div>
-  <div class="note">Prototipo formativo per l'autovalutazione, senza valore certificativo. Le risposte restano sul tuo dispositivo e non vengono inviate né salvate. I valori numerici sono quelli didattici della dispensa, non parametri operativi validati.</div>
+  <div class="note">Prototipo formativo per l'autovalutazione, senza valore certificativo. Le risposte restano sul tuo dispositivo e non vengono inviate né salvate. <span id="valNote">I valori numerici sono quelli didattici della dispensa, non parametri operativi validati.</span></div>
 </section>
 
 <!-- QUIZ -->
@@ -121,12 +130,12 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
 <!-- RISULTATI -->
 <section id="res" class="hidden">
   <div class="card">
-    <div class="printhead"><b>MAKING TOMORROW · Rete degli ITS Academy della Campania</b><br>Riepilogo di autovalutazione · Il tornio CNC con Sara</div>
+    <div class="printhead"><b>MAKING TOMORROW · Rete degli ITS Academy della Campania</b><br><span id="printSub">Riepilogo di autovalutazione</span></div>
     <div class="eyebrow" id="rMode"></div>
     <div class="score"><div class="big" id="rPct"></div><div><b id="rTot"></b><div class="muted" id="rMeta"></div></div></div>
-    <h2 style="margin-top:22px">Il tuo profilo per fase del lavoro</h2>
+    <h2 style="margin-top:22px" id="rAreasH">Il tuo profilo per fase del lavoro</h2>
     <div id="rAreas"></div>
-    <p class="muted" style="font-size:14px">Solida: almeno 80% · Da consolidare: 60–79% · Da rivedere: sotto il 60%. Con poche domande per fase il profilo è solo indicativo.</p>
+    <p class="muted" style="font-size:14px">Solida: almeno 80% · Da consolidare: 60–79% · Da rivedere: sotto il 60%. Con poche domande per area il profilo è solo indicativo.</p>
     <div id="rErrWrap"><h2 style="margin-top:20px">Le risposte da rivedere</h2><div id="rErr"></div></div>
     <div class="note">Riepilogo di autovalutazione senza valore certificativo. Le competenze operative si accertano in laboratorio, con il docente.</div>
     <div class="actions noprint">
@@ -138,17 +147,40 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
 <p class="foot" id="ver"></p>
 </main>
 
+<script src="domande-base.js"></script>
 <script src="domande.js"></script>
 <script>
 (function(){
-const B = window.BANCA, $ = id => document.getElementById(id), L = 'ABCD';
-const STEPS = Object.keys(B.steps);
+const $ = id => document.getElementById(id), L = 'ABCD';
+const LEVELS = { base: window.BANCA_BASE, dispensa: window.BANCA };
+let B, STEPS, LV;
+function setLevel(lv){
+  LV = LEVELS[lv] ? lv : 'base'; B = LEVELS[LV]; STEPS = Object.keys(B.steps);
+  $('lvBase').classList.toggle('on', LV === 'base'); $('lvDisp').classList.toggle('on', LV === 'dispensa');
+  $('lvBase').setAttribute('aria-selected', LV === 'base'); $('lvDisp').setAttribute('aria-selected', LV === 'dispensa');
+  if (LV === 'base'){
+    $('hTitle').textContent = 'Le lavorazioni per asportazione di truciolo';
+    $('intro').textContent = 'Livello base: tornitura, fresatura, foratura, macchine CNC, utensili, sicurezza e misura. Non serve aver letto la dispensa. ' + B.domande.length + ' domande in banca, in cinque aree.';
+    $('trainTxt').textContent = 'Rispondi e scopri subito se hai ragione, con la spiegazione.';
+    $('examTxt').textContent = 'Venti domande, quattro per ogni area, trenta minuti. Nessuna spiegazione durante la prova: alla fine ricevi il profilo per aree.';
+  } else {
+    $('hTitle').textContent = 'Il tornio CNC, dalla commessa alla riconsegna';
+    $('intro').textContent = 'Domande sulla dispensa «' + B.titolo + '»: la commessa dei venti perni filettati, dal disegno alla riconsegna della macchina. ' + B.domande.length + ' domande in banca, in cinque fasi.';
+    $('trainTxt').textContent = 'Rispondi e scopri subito se hai ragione, con la spiegazione e la tavola della dispensa da rileggere.';
+    $('examTxt').textContent = 'Venti domande, quattro per ogni fase del lavoro, trenta minuti. Nessuna spiegazione durante la prova: alla fine ricevi il profilo per aree.';
+  }
+  $('ver').textContent = (LV === 'base' ? 'Livello 1' : 'Livello 2') + ' · banca «' + B.titolo + '» · versione ' + B.versione + ' del ' + B.data.split('-').reverse().join('/') + ' · ' + B.stato;
+  sel.innerHTML = ''; sel.add(new Option(LV === 'base' ? 'Tutte le aree' : 'Tutte le fasi', ''));
+  STEPS.forEach(s => sel.add(new Option(s + ' · ' + B.steps[s].nome + ' (' + B.domande.filter(d => d.step === s).length + ')', s)));
+  $('valNote').textContent = LV === 'base' ? 'Le domande descrivono principi generali: per le macchine del laboratorio valgono le istruzioni del docente e dei manuali.' : 'I valori numerici sono quelli didattici della dispensa, non parametri operativi validati.';
+  try { history.replaceState(null, '', '?livello=' + LV); } catch(e){}
+}
 let run = null, timerId = null;
 
-$('intro').textContent = 'Domande sulla dispensa «' + B.titolo + '»: la commessa dei venti perni filettati, dal disegno alla riconsegna della macchina. ' + B.domande.length + ' domande in banca, in cinque fasi.';
-$('ver').textContent = 'Banca domande «' + B.titolo + '» · versione ' + B.versione + ' del ' + B.data.split('-').reverse().join('/') + ' · ' + B.stato;
-const sel = $('tStep'); sel.add(new Option('Tutte le fasi', ''));
-STEPS.forEach(s => sel.add(new Option(s + ' · ' + B.steps[s].nome + ' (' + B.domande.filter(d => d.step === s).length + ')', s)));
+const sel = $('tStep');
+setLevel(new URLSearchParams(location.search).get('livello') || 'base');
+$('lvBase').onclick = () => setLevel('base');
+$('lvDisp').onclick = () => setLevel('dispensa');
 
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function show(id){ ['home','quiz','res'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0,0); }
@@ -175,7 +207,7 @@ function tick(){
 function render(){
   const it = run.qs[run.i], d = it.d;
   $('qStep').textContent = d.step + ' · ' + B.steps[d.step].nome;
-  $('qTav').textContent = 'Tavola ' + d.tav;
+  $('qTav').textContent = d.tav ? 'Tavola ' + d.tav : ''; $('qTav').classList.toggle('hidden', !d.tav);
   $('qCount').textContent = 'Domanda ' + (run.i + 1) + ' di ' + run.qs.length;
   $('prog').style.width = (run.i / run.qs.length * 100) + '%';
   $('qText').textContent = d.q;
@@ -200,7 +232,7 @@ function choose(k){
     const ok = k === 0, d = it.d;
     $('fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'ko') + '"><b>' + (ok ? 'Esatto.' : 'Non è così.') + '</b> <span></span><span class="tav"></span></div>';
     $('fb').querySelector('span').textContent = d.why;
-    $('fb').querySelector('.tav').textContent = 'Rileggi la tavola ' + d.tav + ' · ' + (B.tavole[d.tav] || '');
+    $('fb').querySelector('.tav').textContent = d.tav ? 'Rileggi la tavola ' + d.tav + ' · ' + (B.tavole[d.tav] || '') : '';
   }
   $('next').disabled = false;
 }
@@ -209,11 +241,13 @@ function lvl(p){ return p === null ? ['n','Non valutata'] : p >= 80 ? ['s','Soli
 function finish(timeout){
   clearInterval(timerId);
   const done = run.qs, ok = done.filter(x => x.pick === 0).length, pct = Math.round(ok / done.length * 100);
-  $('rMode').textContent = (run.mode === 'exam' ? 'PROVA SIMULATA' : 'ALLENAMENTO') + (run.name ? ' · ' + run.name.toUpperCase() : '');
+  $('rMode').textContent = (LV === 'base' ? 'LIVELLO 1 · ' : 'LIVELLO 2 · ') + (run.mode === 'exam' ? 'PROVA SIMULATA' : 'ALLENAMENTO') + (run.name ? ' · ' + run.name.toUpperCase() : '');
+  $('rAreasH').textContent = LV === 'base' ? 'Il tuo profilo per area' : 'Il tuo profilo per fase del lavoro';
+  $('printSub').textContent = 'Riepilogo di autovalutazione · ' + B.titolo + (LV === 'base' ? ' (livello 1)' : ' (livello 2)');
   $('rPct').textContent = pct + '%';
   $('rTot').textContent = ok + ' risposte corrette su ' + done.length;
   const mins = Math.max(1, Math.round((Date.now() - run.t0) / 60000));
-  $('rMeta').textContent = (timeout ? 'Tempo scaduto · ' : '') + 'Durata circa ' + mins + ' min · ' + new Date().toLocaleDateString('it-IT') + ' · Banca v' + B.versione;
+  $('rMeta').textContent = (timeout ? 'Tempo scaduto · ' : '') + 'Durata circa ' + mins + ' min · ' + new Date().toLocaleDateString('it-IT') + ' · Banca ' + (LV === 'base' ? 'L1' : 'L2') + ' v' + B.versione;
   $('rAreas').innerHTML = '';
   STEPS.forEach(s => {
     const xs = done.filter(x => x.d.step === s); const p = xs.length ? Math.round(xs.filter(x => x.pick === 0).length / xs.length * 100) : null; const [c, t] = lvl(p);
@@ -233,7 +267,7 @@ function finish(timeout){
     e.querySelector('b').textContent = x.d.q;
     e.querySelector('.ans').textContent = 'La tua risposta: ' + (x.pick === null ? 'nessuna' : x.d.a[x.pick]);
     e.querySelector('.cor').textContent = 'Risposta corretta: ' + x.d.a[0];
-    e.querySelector('.muted').textContent = x.d.why + ' Rileggi la tavola ' + x.d.tav + ' · ' + (B.tavole[x.d.tav] || '') + '.';
+    e.querySelector('.muted').textContent = x.d.why + (x.d.tav ? ' Rileggi la tavola ' + x.d.tav + ' · ' + (B.tavole[x.d.tav] || '') + '.' : '');
     $('rErr').appendChild(e);
   });
   show('res');
