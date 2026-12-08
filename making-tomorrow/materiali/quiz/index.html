@@ -156,6 +156,7 @@ function init(){
 const $ = id => document.getElementById(id), L = 'ABCD';
 const B = window.BANCA, STEPS = Object.keys(B.steps), LV = 'base', G = B.agente;
 document.title = 'Mettiti alla prova con ' + G.nome + ' · ' + B.titolo + ' · Making Tomorrow';
+$('hImg').onerror = () => { const d = document.createElement('div'); d.textContent = G.nome[0]; d.style.cssText = 'width:150px;height:150px;border-radius:12px;background:var(--pale);color:var(--accent);font-size:64px;font-weight:800;display:flex;align-items:center;justify-content:center'; $('hImg').replaceWith(d); };
 $('hImg').src = G.ritratto; $('hImg').alt = G.nome + ', assistente virtuale Making Tomorrow'; $('hImg').style.objectPosition = G.posizione || '50% 30%';
 $('hEye').textContent = 'METTITI ALLA PROVA CON ' + G.nome.toUpperCase();
 $('hTitle').textContent = B.titolo;
