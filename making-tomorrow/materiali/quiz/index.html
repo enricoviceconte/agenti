@@ -149,7 +149,7 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
 (function(){
 const id = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
 if (!/^[a-z]+$/.test(id)) { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); return; }
-const sc = document.createElement('script'); sc.src = 'banche/' + id + '.js?v=1';
+const sc = document.createElement('script'); sc.src = 'banche/' + id + '.js?v=2';
 sc.onload = init; sc.onerror = () => { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); };
 document.head.appendChild(sc);
 function init(){
