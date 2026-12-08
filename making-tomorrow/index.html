@@ -1861,7 +1861,10 @@ if(ch){new MutationObserver(syncChoose).observe($('detail-overlay'),{attributes:
     const i=P.coaches.indexOf(cur.id);if(i>=0)P.coaches.splice(i,1);else P.coaches.push(cur.id);save();syncChoose();render();});}
 
 render();
-if(!P&&!location.hash)setTimeout(startWelcome,700);
+/* Il benvenuto compare dopo un po', solo se nel frattempo non è aperta un'altra finestra */
+const WAIT=15000;
+function laterWelcome(){if(P)return;if([...document.querySelectorAll('.overlay')].some(o=>!o.hidden)){setTimeout(laterWelcome,5000);return;}startWelcome();}
+if(!P)setTimeout(laterWelcome,WAIT);
 })();
 </script>
 
