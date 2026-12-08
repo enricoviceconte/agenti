@@ -1,10 +1,10 @@
-/* Making Tomorrow · Test base «Giorgia · Web e mobile» — versione 0.1
+/* Making Tomorrow · Test base «Giovanna · Web e mobile» — versione 0.1
    Livello base, prima stesura rapida. La PRIMA alternativa è la corretta; l'interfaccia le mescola.
    Stato: bozza da sottoporre a revisione di un docente o sviluppatore. */
 window.BANCA = {
-  agente: { id: 'giorgia', nome: 'Giorgia', ritratto: '../../ritratti/giorgia.jpg', posizione: '50% 25%' },
+  agente: { id: 'giovanna', nome: 'Giovanna', ritratto: '../../ritratti/giovanna.jpg', posizione: '50% 25%' },
   titolo: 'Siti e app che le persone usano davvero',
-  sottotitolo: 'Progettazione centrata sull\'utente, sviluppo front-end, back-end e dati, app mobili, pubblicazione, accessibilità e comunicazione digitale. Conoscenze di base della specializzazione di Giorgia.',
+  sottotitolo: 'Progettazione centrata sull\'utente, sviluppo front-end, back-end e dati, app mobili, pubblicazione, accessibilità e comunicazione digitale. Conoscenze di base della specializzazione di Giovanna.',
   percorso: 'ITS Academy · Web & Mobile Specialist',
   versione: '0.1', data: '2026-12-08', stato: 'Bozza da revisionare',
   steps: {

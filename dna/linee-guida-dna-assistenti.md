@@ -44,7 +44,7 @@ Le sezioni FORMATO, CHIUSURA E REPORT, PDF e DOPO IL REPORT si copiano da Matteo
 | Martina | ICT Campus + Campania Hitech | Data & AI | da scrivere |
 | Simone | ICT Campus + Campania Hitech | Cybersecurity e cloud | da scrivere |
 | Lorenzo | ICT Campus | Network & IoT | da scrivere |
-| Giorgia | Campania Hitech | Web & Mobile | da scrivere |
+| Giovanna | Campania Hitech | Web & Mobile | da scrivere |
 | Federica | Casa Campania | Digital Building Manager | da scrivere |
 | Vincenzo | MA.ME. | Fondamenti di Aeronautica, con esperienze al simulatore di volo | v0.4 bozza |
 | Elisabetta | Tutte (trasversale) | Soft skill e life skills del tecnico superiore (EQF 5); team leader in verniciatura scocche | v0.1 bozza |

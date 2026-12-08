@@ -147,7 +147,8 @@ select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px soli
 <section id="err" class="hidden"><div class="card"><h2>Test non trovato</h2><p class="muted">L'indirizzo non indica un test disponibile. Torna al <a href="../../">catalogo</a> e apri il test dalla scheda dell'assistente.</p></div></section>
 <script>
 (function(){
-const id = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
+const ALIAS = { giorgia: 'giovanna' };
+let id = (new URLSearchParams(location.search).get('a') || '').toLowerCase(); id = ALIAS[id] || id;
 if (!/^[a-z]+$/.test(id)) { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); return; }
 const sc = document.createElement('script'); sc.src = 'banche/' + id + '.js?v=2';
 sc.onload = init; sc.onerror = () => { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); };
