@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mettiti alla prova · Making Tomorrow</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<style>
+:root{--ink:#1d2b36;--slate:#2e3c49;--muted:#5b6a76;--line:#dde3e8;--bg:#f4f6f8;--paper:#fff;--accent:#23598b;--sky:#97b7de;--pale:#e8f0f9;--ok:#2f6b3a;--okbg:#e6f2e8;--ko:#a33b2b;--kobg:#f8e9e6;--warn:#b8741a;--warnbg:#fbf0e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+.top{background:var(--slate);color:#fff}
+.top .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand b{letter-spacing:.14em;font-size:13px}.brand span{display:block;font-size:12px;color:#c9d6e3}
+.top a{color:#dfe8f2;font-size:14px;text-decoration:none;border:1px solid #6d7f8f;border-radius:999px;padding:6px 12px;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.hero img{width:150px;height:150px;object-fit:cover;object-position:51% 26%;border-radius:12px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+h2{font-size:19px;margin:0 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.muted{color:var(--muted)}
+.note{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:16px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.lv{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.lv b{display:block;font-size:16px}.lv span{font-size:14px;color:var(--muted)}
+.lv.on{border-color:var(--accent);background:var(--pale);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (max-width:640px){.levels{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.mode h2{display:flex;align-items:center;gap:8px}
+.mode p{font-size:15px;margin:0 0 12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+select,input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.full{width:100%;margin-top:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.chip{display:inline-block;background:var(--pale);color:var(--accent);font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px;margin-right:6px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.q{font-size:19px;font-weight:600;margin:16px 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--sky);background:#fafcff}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;background:var(--pale);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.opt.sel{border-color:var(--accent);background:var(--pale)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.good .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}.opt.bad .k{background:var(--ko);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--okbg);border-left:4px solid var(--ok)}.fb.ko{background:var(--kobg);border-left:4px solid var(--ko)}
+.fb .tav{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.big{font-size:44px;font-weight:800;color:var(--accent);line-height:1}
+.area{display:grid;grid-template-columns:1fr 140px 90px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.area:last-child{border-bottom:0}
+.lvl{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;text-align:center}
+.lvl.s{background:var(--okbg);color:var(--ok)}.lvl.c{background:var(--warnbg);color:var(--warn)}.lvl.r{background:var(--kobg);color:var(--ko)}.lvl.n{background:var(--bg);color:var(--muted)}
+.err{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.err b{display:block;margin-bottom:4px}
+.err .ans{color:var(--ko)}.err .cor{color:var(--ok)}
+.foot{font-size:13px;color:var(--muted);margin-top:22px;text-align:center}
+.hidden{display:none!important}
+.printhead{display:none}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:100%;height:180px}.modes{grid-template-columns:1fr}.area{grid-template-columns:1fr 90px}.area .bar{display:none}h1{font-size:22px}.q{font-size:17px}}
+@media print{.top,.noprint,.btn{display:none!important}body{background:#fff}.card{border:0;padding:0}.printhead{display:block;margin-bottom:12px}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><b>MAKING TOMORROW</b><span>Rete degli ITS Academy della Campania</span></div>
+  <a href="../../">← Catalogo</a>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div class="card hero">
+    <img id="hImg" src="" alt="">
+    <div>
+      <div class="eyebrow" id="hEye">METTITI ALLA PROVA</div>
+      <h1 id="hTitle"></h1>
+      <p class="muted" id="intro"></p>
+    </div>
+  </div>
+  <div class="eyebrow" style="margin-top:18px" id="lvTag">LIVELLO 1 · BASE</div>
+  <div class="modes">
+    <div class="card mode">
+      <h2>Allenamento</h2>
+      <p id="trainTxt">Rispondi e scopri subito se hai ragione, con la spiegazione.</p>
+      <label class="f" for="tStep">Argomento</label>
+      <select id="tStep"></select>
+      <label class="f" for="tNum">Numero di domande</label>
+      <select id="tNum"><option value="10">10</option><option value="20" selected>20</option><option value="0">Tutte quelle dell'argomento</option></select>
+      <button class="btn full" id="goTrain">Inizia l'allenamento</button>
+    </div>
+    <div class="card mode">
+      <h2>Prova simulata</h2>
+      <p id="examTxt">Venti domande, quattro per ogni area, trenta minuti. Nessuna spiegazione durante la prova: alla fine ricevi il profilo per aree.</p>
+      <label class="f" for="pName">Nome (facoltativo, solo per la stampa)</label>
+      <input type="text" id="pName" autocomplete="off" placeholder="Non viene salvato da nessuna parte">
+      <button class="btn full" id="goExam">Inizia la prova simulata</button>
+    </div>
+  </div>
+  <div class="note">Prototipo formativo per l'autovalutazione, senza valore certificativo. Le risposte restano sul tuo dispositivo e non vengono inviate né salvate. <span id="valNote">Le domande descrivono principi generali; i valori numerici sono indicativi, di studio.</span></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="qhead"><div><span class="chip" id="qStep"></span><span class="chip" id="qTav"></span></div><div><span id="qCount"></span> <span class="timer hidden" id="timer"></span></div></div>
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <div class="q" id="qText"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <div class="actions">
+      <button class="btn ghost" id="quit">Interrompi</button>
+      <button class="btn" id="next" disabled>Avanti</button>
+    </div>
+  </div>
+  <p class="foot">Puoi rispondere anche con i tasti 1–4 e passare avanti con Invio.</p>
+</section>
+
+<!-- RISULTATI -->
+<section id="res" class="hidden">
+  <div class="card">
+    <div class="printhead"><b>MAKING TOMORROW · Rete degli ITS Academy della Campania</b><br><span id="printSub">Riepilogo di autovalutazione</span></div>
+    <div class="eyebrow" id="rMode"></div>
+    <div class="score"><div class="big" id="rPct"></div><div><b id="rTot"></b><div class="muted" id="rMeta"></div></div></div>
+    <h2 style="margin-top:22px" id="rAreasH">Il tuo profilo per area</h2>
+    <div id="rAreas"></div>
+    <p class="muted" style="font-size:14px">Solida: almeno 80% · Da consolidare: 60–79% · Da rivedere: sotto il 60%. Con poche domande per area il profilo è solo indicativo.</p>
+    <div id="rErrWrap"><h2 style="margin-top:20px">Le risposte da rivedere</h2><div id="rErr"></div></div>
+    <div class="note">Riepilogo di autovalutazione senza valore certificativo. Le competenze operative si accertano in laboratorio, con il docente.</div>
+    <div class="actions noprint">
+      <button class="btn ghost" id="again">Torna all'inizio</button>
+      <button class="btn" id="print">Stampa o salva in PDF</button>
+    </div>
+  </div>
+</section>
+<p class="foot" id="ver"></p>
+</main>
+
+<section id="err" class="hidden"><div class="card"><h2>Test non trovato</h2><p class="muted">L'indirizzo non indica un test disponibile. Torna al <a href="../../">catalogo</a> e apri il test dalla scheda dell'assistente.</p></div></section>
+<script>
+(function(){
+const id = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
+if (!/^[a-z]+$/.test(id)) { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); return; }
+const sc = document.createElement('script'); sc.src = 'banche/' + id + '.js?v=1';
+sc.onload = init; sc.onerror = () => { document.getElementById('home').classList.add('hidden'); document.getElementById('err').classList.remove('hidden'); };
+document.head.appendChild(sc);
+function init(){
+const $ = id => document.getElementById(id), L = 'ABCD';
+const B = window.BANCA, STEPS = Object.keys(B.steps), LV = 'base', G = B.agente;
+document.title = 'Mettiti alla prova con ' + G.nome + ' · ' + B.titolo + ' · Making Tomorrow';
+$('hImg').src = G.ritratto; $('hImg').alt = G.nome + ', assistente virtuale Making Tomorrow'; $('hImg').style.objectPosition = G.posizione || '50% 30%';
+$('hEye').textContent = 'METTITI ALLA PROVA CON ' + G.nome.toUpperCase();
+$('hTitle').textContent = B.titolo;
+$('intro').textContent = B.sottotitolo + ' ' + B.domande.length + ' domande in banca, in ' + STEPS.length + ' aree.';
+$('ver').textContent = 'Livello 1 · banca «' + B.titolo + '» · versione ' + B.versione + ' del ' + B.data.split('-').reverse().join('/') + ' · ' + B.stato;
+const sel = $('tStep');
+sel.add(new Option('Tutte le aree', ''));
+STEPS.forEach(s => sel.add(new Option(s + ' · ' + B.steps[s].nome + ' (' + B.domande.filter(d => d.step === s).length + ')', s)));
+let run = null, timerId = null;
+
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function show(id){ ['home','quiz','res'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0,0); }
+
+function start(mode){
+  let qs;
+  if (mode === 'train'){
+    const st = sel.value, n = +$('tNum').value;
+    qs = shuffle(B.domande.filter(d => !st || d.step === st));
+    if (n) qs = qs.slice(0, n);
+  } else {
+    qs = []; STEPS.forEach(s => { qs = qs.concat(shuffle(B.domande.filter(d => d.step === s)).slice(0, 4)); }); qs = shuffle(qs);
+  }
+  run = { mode, qs: qs.map(d => ({ d, order: shuffle([0,1,2,3]), pick: null })), i: 0, t0: Date.now(), name: $('pName').value.trim() };
+  if (mode === 'exam'){ run.limit = 30 * 60; $('timer').classList.remove('hidden'); tick(); timerId = setInterval(tick, 1000); }
+  else $('timer').classList.add('hidden');
+  show('quiz'); render();
+}
+function tick(){
+  const left = run.limit - Math.floor((Date.now() - run.t0) / 1000);
+  if (left <= 0){ finish(true); return; }
+  $('timer').textContent = '· ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+}
+function render(){
+  const it = run.qs[run.i], d = it.d;
+  $('qStep').textContent = d.step + ' · ' + B.steps[d.step].nome;
+  $('qTav').textContent = d.tav ? 'Tavola ' + d.tav : ''; $('qTav').classList.toggle('hidden', !d.tav);
+  $('qCount').textContent = 'Domanda ' + (run.i + 1) + ' di ' + run.qs.length;
+  $('prog').style.width = (run.i / run.qs.length * 100) + '%';
+  $('qText').textContent = d.q;
+  $('fb').innerHTML = '';
+  const box = $('opts'); box.innerHTML = '';
+  it.order.forEach((k, pos) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.dataset.k = k;
+    b.innerHTML = '<span class="k">' + L[pos] + '</span><span></span>'; b.lastChild.textContent = d.a[k];
+    b.onclick = () => choose(k); box.appendChild(b);
+  });
+  $('next').disabled = true;
+  $('next').textContent = run.i === run.qs.length - 1 ? 'Vedi il risultato' : (run.mode === 'exam' ? 'Conferma e avanti' : 'Avanti');
+}
+function choose(k){
+  const it = run.qs[run.i];
+  if (run.mode === 'train' && it.pick !== null) return;
+  it.pick = k;
+  const btns = [...document.querySelectorAll('.opt')];
+  if (run.mode === 'exam'){ btns.forEach(b => b.classList.toggle('sel', +b.dataset.k === k)); }
+  else {
+    btns.forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === 0) b.classList.add('good'); else if (kk === k) b.classList.add('bad'); });
+    const ok = k === 0, d = it.d;
+    $('fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'ko') + '"><b>' + (ok ? 'Esatto.' : 'Non è così.') + '</b> <span></span><span class="tav"></span></div>';
+    $('fb').querySelector('span').textContent = d.why;
+    $('fb').querySelector('.tav').textContent = d.tav ? 'Rileggi la tavola ' + d.tav + ' · ' + ((B.tavole||{})[d.tav] || '') : '';
+  }
+  $('next').disabled = false;
+}
+function next(){ if ($('next').disabled) return; if (run.i < run.qs.length - 1){ run.i++; render(); } else finish(false); }
+function lvl(p){ return p === null ? ['n','Non valutata'] : p >= 80 ? ['s','Solida'] : p >= 60 ? ['c','Da consolidare'] : ['r','Da rivedere']; }
+function finish(timeout){
+  clearInterval(timerId);
+  const done = run.qs, ok = done.filter(x => x.pick === 0).length, pct = Math.round(ok / done.length * 100);
+  $('rMode').textContent = 'LIVELLO 1 · ' + (run.mode === 'exam' ? 'PROVA SIMULATA' : 'ALLENAMENTO') + (run.name ? ' · ' + run.name.toUpperCase() : '');
+  $('rAreasH').textContent = LV === 'base' ? 'Il tuo profilo per area' : 'Il tuo profilo per area';
+  $('printSub').textContent = 'Riepilogo di autovalutazione · ' + B.titolo + ' (livello 1, con ' + G.nome + ')';
+  $('rPct').textContent = pct + '%';
+  $('rTot').textContent = ok + ' risposte corrette su ' + done.length;
+  const mins = Math.max(1, Math.round((Date.now() - run.t0) / 60000));
+  $('rMeta').textContent = (timeout ? 'Tempo scaduto · ' : '') + 'Durata circa ' + mins + ' min · ' + new Date().toLocaleDateString('it-IT') + ' · Banca ' + G.nome + ' L1 v' + B.versione;
+  $('rAreas').innerHTML = '';
+  STEPS.forEach(s => {
+    const xs = done.filter(x => x.d.step === s); const p = xs.length ? Math.round(xs.filter(x => x.pick === 0).length / xs.length * 100) : null; const [c, t] = lvl(p);
+    const row = document.createElement('div'); row.className = 'area';
+    row.innerHTML = '<div><b></b><div class="muted" style="font-size:13px"></div></div><div class="bar"><i></i></div><span class="lvl ' + c + '">' + t + '</span>';
+    row.querySelector('b').textContent = s + ' · ' + B.steps[s].nome;
+    row.querySelector('.muted').textContent = xs.length ? xs.filter(x => x.pick === 0).length + ' su ' + xs.length + ' · ' + B.steps[s].uc : B.steps[s].uc;
+    row.querySelector('i').style.width = (p || 0) + '%';
+    $('rAreas').appendChild(row);
+  });
+  const wrong = done.filter(x => x.pick !== 0);
+  $('rErrWrap').classList.toggle('hidden', !wrong.length);
+  $('rErr').innerHTML = '';
+  wrong.forEach(x => {
+    const e = document.createElement('div'); e.className = 'err';
+    e.innerHTML = '<b></b><div class="ans"></div><div class="cor"></div><div class="muted"></div>';
+    e.querySelector('b').textContent = x.d.q;
+    e.querySelector('.ans').textContent = 'La tua risposta: ' + (x.pick === null ? 'nessuna' : x.d.a[x.pick]);
+    e.querySelector('.cor').textContent = 'Risposta corretta: ' + x.d.a[0];
+    e.querySelector('.muted').textContent = x.d.why + (x.d.tav ? ' Rileggi la tavola ' + x.d.tav + ' · ' + ((B.tavole||{})[x.d.tav] || '') + '.' : '');
+    $('rErr').appendChild(e);
+  });
+  show('res');
+}
+$('goTrain').onclick = () => start('train');
+$('goExam').onclick = () => start('exam');
+$('next').onclick = next;
+$('quit').onclick = () => { if (confirm('Vuoi interrompere e vedere il risultato delle domande fatte finora?')){ run.qs = run.qs.slice(0, run.i + (run.qs[run.i].pick !== null ? 1 : 0)); if (!run.qs.length){ clearInterval(timerId); show('home'); return; } finish(false); } };
+$('again').onclick = () => show('home');
+$('print').onclick = () => window.print();
+document.addEventListener('keydown', e => {
+  if ($('quiz').classList.contains('hidden')) return;
+  const n = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+  if (n >= 0 && e.key.length === 1){ const b = document.querySelectorAll('.opt')[n]; if (b && !b.disabled) b.click(); }
+  if (e.key === 'Enter') next();
+});
+}
+})();
+</script>
+</body>
+</html>
