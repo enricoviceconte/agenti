@@ -163,7 +163,7 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
 <body>
 <header class="top"><div class="wrap nav">
   <div class="logo"><span class="wm">MAKING<i>TOMORROW</i></span><small>Catalogo dei<br>coach AI</small></div>
-  <nav class="nav-links" aria-label="Sezioni"><a href="#academy">Le Academy</a><a href="#docenti">Per i docenti</a><a href="#regole">Regole d'uso</a><a class="cta" href="#catalogo">Esplora →</a></nav>
+  <nav class="nav-links" aria-label="Sezioni"><a href="#mio-spazio">Il mio spazio</a><a href="#academy">Le Academy</a><a href="#docenti">Per i docenti</a><a href="#regole">Regole d'uso</a><a class="cta" href="#catalogo">Esplora →</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -177,6 +177,8 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
   <div class="step"><b>02 · COPIA</b><h3>Porta il coach in chat</h3><p>Copia il DNA e incollalo come primo messaggio in Claude o ChatGPT: basta l'account gratuito.</p></div>
   <div class="step"><b>03 · APPLICA</b><h3>Esercitati su un caso vero</h3><p>Parti da una domanda proposta o porta il problema su cui stai lavorando. Scrivi «chiudiamo» per il report.</p></div>
 </div>
+
+<section class="ms-section" id="mio-spazio"><div class="wrap"><div class="ms-box" id="ms-box"></div></div></section>
 
 <section class="section" id="academy"><div class="wrap">
   <div class="smallcap">La rete</div><h2>Sette Academy, un'unica squadra</h2>
@@ -240,7 +242,7 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
 <div class="overlay" id="detail-overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="d-head"><div><span class="tag" id="detail-status"></span><h2 id="detail-title"></h2><div class="card-role" id="detail-subtitle"></div></div><button class="close" type="button" data-close="detail-overlay" aria-label="Chiudi">×</button></div>
   <div class="d-body" id="detail-content"></div>
-  <div class="d-actions"><button class="btn" id="copy-prompt">Copia il DNA</button><button class="btn ghost" id="download-txt">↓ DNA .txt</button><button class="btn ghost" id="print-card">Stampa scheda</button><button class="btn line" id="edit-agent">Modifica</button><span class="status" id="detail-message" role="status"></span></div>
+  <div class="d-actions"><button class="btn" id="copy-prompt">Copia il DNA</button><button class="btn ghost" type="button" id="ms-choose" hidden>☆ Scegli come tuo coach</button><button class="btn ghost" id="download-txt">↓ DNA .txt</button><button class="btn ghost" id="print-card">Stampa scheda</button><button class="btn line" id="edit-agent">Modifica</button><span class="status" id="detail-message" role="status"></span></div>
 </div></div>
 
 <div class="overlay" id="editor-overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="editor-title">
@@ -1631,6 +1633,7 @@ $('template').addEventListener('click',()=>download('modello_scheda_assistente.j
 $('import').addEventListener('click',()=>$('file-input').click());
 $('file-input').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{if(file.size>4e6)throw Error('il file supera 4 MB');const next=normalize(JSON.parse(await file.text()));if(!confirm('Sostituire le '+agents.length+' schede attuali con le '+next.length+' importate?'))return;agents=next;persist();render();notice('Importati '+next.length+' coach. Per distribuirli scarica l’HTML aggiornato.');}catch(err){notice('Importazione non riuscita: '+err.message);}finally{e.target.value='';}});
 $('reset').addEventListener('click',()=>{if(!confirm('Eliminare le modifiche locali e tornare al catalogo contenuto nel file?'))return;try{localStorage.removeItem(KEY);}catch(e){}agents=normalize(seed);render();notice('Catalogo originale ripristinato.');});
+window.MT={agents:()=>agents,dna,openDetail,ACADS,current:()=>current};
 render();
 })();
 </script>
@@ -1665,5 +1668,196 @@ addEventListener('appinstalled',()=>{bar.hidden=true;});
 $('install-x').addEventListener('click',()=>{bar.hidden=true;try{localStorage.setItem(KEY,'1');}catch(e){}});
 })();
 </script>
+<style>
+.ms-section{padding:40px 0 8px}
+.ms-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
+.ms-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ms-head h2{margin:4px 0 6px}
+.ms-head p{margin:0;color:var(--muted);max-width:640px}
+.ms-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ms-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ms-coaches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ms-coach{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.ms-coach img{width:100%;height:150px;object-fit:cover;display:block;background:#1d2b36}
+.ms-coach .ms-ph{height:150px;background:var(--slate)}
+.ms-cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ms-cb h3{margin:0;font-size:19px}
+.ms-cat{font-size:13px;color:var(--accent);font-weight:700}
+.ms-last{font-size:13px;color:var(--muted)}
+.ms-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ms-note{font-size:13px;color:var(--muted);margin-top:16px}
+.ms-msg{min-height:20px;font-size:14px;color:var(--ok);font-weight:600;margin-top:10px}
+.ms-ov{z-index:60}
+.ms-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.ms-big{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:20px;text-align:left;color:var(--ink);cursor:pointer}
+.ms-big:hover,.ms-big:focus-visible{border-color:var(--accent);background:var(--pale)}
+.ms-big b{display:block;font-size:18px;margin-bottom:6px}
+.ms-big span{color:var(--muted);font-size:14px}
+.ms-form{display:grid;gap:14px;max-width:560px}
+.ms-form label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+.ms-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ms-pi{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;color:var(--ink)}
+.ms-pi img{width:100%;height:96px;object-fit:cover;display:block}
+.ms-pi .ms-ph{height:96px;background:var(--slate)}
+.ms-pi span{display:block;padding:8px 10px 10px;font-size:13px;line-height:1.3}
+.ms-pi b{display:block;font-size:15px}
+.ms-pi[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px #23598b33}
+.ms-pi[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.ms-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ms-filter .field{max-width:320px}
+.ms-reps{display:grid;gap:10px}
+.ms-rep{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ms-rep summary{cursor:pointer;font-weight:700}
+.ms-rep pre{white-space:pre-wrap;font-family:var(--sans);font-size:14px;max-height:300px;overflow:auto;background:var(--bg);border-radius:10px;padding:12px;margin:10px 0}
+.ms-ta{min-height:240px;font-family:var(--sans)}
+@media(max-width:960px){.ms-coaches{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.ms-coaches,.ms-choice{grid-template-columns:1fr}.ms-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-box{padding:20px 18px}}
+</style>
+
+<div class="overlay ms-ov" id="ms-welcome" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ms-w-title">
+  <div class="d-head"><div><span class="smallcap">Benvenuta, benvenuto</span><h2 id="ms-w-title">Chi sei?</h2><div class="card-role" id="ms-w-sub">Così il catalogo si prepara per te.</div></div><button class="close" type="button" data-ms-close="ms-welcome" aria-label="Chiudi">×</button></div>
+  <div class="d-body" id="ms-w-body"></div>
+  <div class="d-actions" id="ms-w-actions"></div>
+</div></div>
+
+<div class="overlay ms-ov" id="ms-report" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ms-r-title">
+  <div class="d-head"><div><span class="smallcap">I miei report</span><h2 id="ms-r-title">Incolla il report</h2><div class="card-role" id="ms-r-sub"></div></div><button class="close" type="button" data-ms-close="ms-report" aria-label="Chiudi">×</button></div>
+  <div class="d-body">
+    <p class="note">A fine sessione il coach ti scrive il report di apprendimento. Copialo dalla chat e incollalo qui: la prossima volta il pulsante «Inizia la sessione» lo porterà al coach insieme al DNA, così ripartite da dove eravate rimasti.</p>
+    <textarea class="field ms-ta" id="ms-r-text" aria-label="Testo del report" maxlength="40000" placeholder="Incolla qui il report di apprendimento…"></textarea>
+    <div id="ms-r-list" class="ms-reps" style="margin-top:18px"></div>
+  </div>
+  <div class="d-actions"><button class="btn" type="button" id="ms-r-save">Salva il report</button><button class="btn line" type="button" data-ms-close="ms-report">Chiudi</button><span class="status" id="ms-r-msg" role="status"></span></div>
+</div></div>
+
+<script>
+(()=>{'use strict';
+const MT=window.MT; if(!MT)return;
+const $=id=>document.getElementById(id);
+const KEY='mt-profilo-v1';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SIT={superiori:'Frequento le scuole superiori',its:'Sono allieva o allievo di un ITS Academy',altro:'Altro (diplomato, lavoro, università…)'};
+let P=load(), draft=null, repFor=null;
+function load(){try{const p=JSON.parse(localStorage.getItem(KEY)||'null');return p&&typeof p==='object'?p:null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P));return true;}catch(e){alert('Il browser non permette di salvare i dati su questo dispositivo.');return false;}}
+const all=()=>MT.agents().filter(a=>a.prompt&&a.prompt.trim());
+const byId=id=>MT.agents().find(a=>a.id===id);
+const img=(a,cls)=>a.image?`<img src="${safe(a.image)}" alt="Ritratto di ${safe(a.name)}" loading="lazy" style="object-position:${safe(a.imagePos||'50% 25%')}">`:`<div class="ms-ph"></div>`;
+const fmt=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+async function copy(s){try{await navigator.clipboard.writeText(s);return true;}catch(e){const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}t.remove();return ok;}}
+function flash(msg){const m=$('ms-msg');if(!m)return;m.textContent=msg;clearTimeout(m._t);m._t=setTimeout(()=>m.textContent='',6000);}
+let lastFocus=null;
+function open(id){lastFocus=document.activeElement;$(id).hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$(id).querySelector('button,input,select,textarea')?.focus(),30);}
+function close(id){$(id).hidden=true;if([...document.querySelectorAll('.overlay')].every(o=>o.hidden))document.body.style.overflow='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ms-close]');if(c){if(c.dataset.msClose==='ms-welcome'&&!P){P={role:'ospite',created:Date.now()};save();render();}close(c.dataset.msClose);}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['ms-report','ms-welcome'])if(!$(id).hidden){if(id==='ms-welcome'&&!P){P={role:'ospite',created:Date.now()};save();render();}close(id);e.stopImmediatePropagation();return;}},true);
+
+/* ---------- Benvenuto: 1 chi sei, 2 profilo, 3 scelta dei coach ---------- */
+function step1(){
+  $('ms-w-title').textContent='Chi sei?';$('ms-w-sub').textContent='Così il catalogo si prepara per te.';
+  $('ms-w-body').innerHTML=`<div class="ms-choice">
+    <button type="button" class="ms-big" data-role="allievo"><b>Sono una studentessa o uno studente</b><span>Frequento le superiori, sono allieva o allievo di un ITS, o sto pensando a che cosa fare dopo il diploma. Scelgo i miei coach.</span></button>
+    <button type="button" class="ms-big" data-role="docente"><b>Sono un docente</b><span>Uso i coach in classe per esercitazioni e orientamento. Entro nel catalogo completo, senza scegliere un coach.</span></button></div>
+    <p class="ms-note">Tutto quello che scrivi resta solo su questo dispositivo: non viene inviato a nessuno e puoi cancellarlo quando vuoi.</p>`;
+  $('ms-w-actions').innerHTML=`<button class="btn line" type="button" data-ms-close="ms-welcome">Lo decido dopo</button>`;
+}
+function step2(){
+  const d=draft;$('ms-w-title').textContent='Il tuo profilo';$('ms-w-sub').textContent='Due informazioni, per far partire bene i tuoi coach.';
+  const acads=MT.ACADS.map(a=>`<option value="${safe(a.id)}"${d.academy===a.id?' selected':''}>${safe(a.name)}</option>`).join('');
+  $('ms-w-body').innerHTML=`<form class="ms-form" id="ms-f2" onsubmit="return false">
+    <div><label for="ms-nome">Come vuoi che ti chiamino i coach?</label><input class="field" id="ms-nome" maxlength="40" required value="${safe(d.nome||'')}" placeholder="Il tuo nome o un soprannome" autocomplete="nickname"><div class="ms-note" style="margin-top:6px">Va bene anche un soprannome: il nome viene scritto nella chat quando avvii una sessione.</div></div>
+    <div><label for="ms-sit">In questo momento…</label><select class="field" id="ms-sit">${Object.entries(SIT).map(([k,v])=>`<option value="${k}"${d.sit===k?' selected':''}>${v}</option>`).join('')}</select></div>
+    <div id="ms-acad-box"${d.sit==='its'?'':' hidden'}><label for="ms-acad">Quale Academy frequenti?</label><select class="field" id="ms-acad">${acads}</select></div>
+  </form>`;
+  $('ms-sit').addEventListener('change',()=>{$('ms-acad-box').hidden=$('ms-sit').value!=='its';});
+  $('ms-w-actions').innerHTML=`<button class="btn" type="button" id="ms-next2">Avanti: scegli i tuoi coach →</button><button class="btn line" type="button" id="ms-back1">Indietro</button>`;
+  $('ms-back1').onclick=step1;
+  $('ms-next2').onclick=()=>{const n=$('ms-nome').value.trim();if(!n){$('ms-nome').focus();$('ms-nome').reportValidity?.();return;}d.nome=n;d.sit=$('ms-sit').value;d.academy=d.sit==='its'?$('ms-acad').value:'';step3();};
+}
+function step3(fromSpace){
+  const d=draft;d.coaches=d.coaches||[];
+  $('ms-w-title').textContent='Scegli i tuoi coach';$('ms-w-sub').textContent='Puoi sceglierne uno o più di uno, e cambiarli quando vuoi.';
+  const opts=['<option value="">Tutte le Academy</option>',...MT.ACADS.map(a=>`<option value="${safe(a.id)}">${safe(a.name)}</option>`)].join('');
+  $('ms-w-body').innerHTML=`<div class="ms-filter"><select class="field" id="ms-pf" aria-label="Mostra i coach di un'Academy">${opts}</select><span class="note" id="ms-pc"></span></div><div class="ms-pick" id="ms-pick"></div>`;
+  const draw=()=>{const f=$('ms-pf').value;$('ms-pick').innerHTML=all().filter(a=>!f||a.academies.includes(f)).map(a=>`<button type="button" class="ms-pi" data-pick="${safe(a.id)}" aria-pressed="${d.coaches.includes(a.id)}">${img(a)}<span><b>${safe(a.name)}</b>${safe(a.category)}</span></button>`).join('');$('ms-pc').textContent=d.coaches.length?`Hai scelto ${d.coaches.length} coach`:'Tocca un ritratto per sceglierlo';};
+  if(d.sit==='its'&&d.academy&&!fromSpace)$('ms-pf').value=d.academy;
+  $('ms-pf').onchange=draw;draw();
+  $('ms-pick').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const id=b.dataset.pick,i=d.coaches.indexOf(id);if(i>=0)d.coaches.splice(i,1);else d.coaches.push(id);b.setAttribute('aria-pressed',i<0);$('ms-pc').textContent=d.coaches.length?`Hai scelto ${d.coaches.length} coach`:'Tocca un ritratto per sceglierlo';};
+  $('ms-w-actions').innerHTML=`<button class="btn" type="button" id="ms-done">Conferma i miei coach</button>${fromSpace?'':'<button class="btn line" type="button" id="ms-back2">Indietro</button>'}<span class="status" id="ms-w-msg" role="status"></span>`;
+  if(!fromSpace)$('ms-back2').onclick=step2;
+  $('ms-done').onclick=()=>{if(!d.coaches.length){$('ms-w-msg').textContent='Scegli almeno un coach.';return;}
+    P=Object.assign(P&&P.role==='allievo'?P:{created:Date.now(),reports:{}},{role:'allievo',nome:d.nome,sit:d.sit,academy:d.academy,coaches:[...d.coaches]});P.reports=P.reports||{};
+    if(save()){close('ms-welcome');render();$('mio-spazio').scrollIntoView({behavior:'smooth'});flash('Fatto! Ecco i tuoi coach.');}};
+}
+$('ms-w-body').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;
+  if(b.dataset.role==='docente'){P={role:'docente',created:Date.now()};if(save()){close('ms-welcome');render();$('docenti').scrollIntoView({behavior:'smooth'});}}
+  else{draft={nome:P?.nome||'',sit:P?.sit||'superiori',academy:P?.academy||'',coaches:[...(P?.coaches||[])]};step2();}});
+function startWelcome(){step1();open('ms-welcome');}
+function editCoaches(){draft={nome:P.nome,sit:P.sit,academy:P.academy,coaches:[...(P.coaches||[])]};step3(true);open('ms-welcome');}
+function editProfile(){draft={nome:P.nome,sit:P.sit,academy:P.academy,coaches:[...(P.coaches||[])]};step2();open('ms-welcome');}
+
+/* ---------- Sessione: DNA + chi sono + ultimo report ---------- */
+function sessionText(a){
+  let t=MT.dna(a);if(!t)return '';
+  const reps=(P.reports&&P.reports[a.id])||[];const last=reps[reps.length-1];
+  const chi=P.sit==='its'?`frequento un percorso di ${(MT.ACADS.find(x=>x.id===P.academy)||{}).name||'un ITS Academy'}`:P.sit==='superiori'?'frequento le scuole superiori':'ho finito le superiori e sto pensando al mio futuro';
+  t+=`\n\n---\n\nCHI TI PARLA\nMi chiamo ${P.nome} e ${chi}. Ti ho scelto come mio coach nel catalogo Making Tomorrow.`;
+  if(last)t+=`\n\nRIPRESA DEL PERCORSO\nQuesto è il report della nostra ultima sessione, del ${fmt(last.t)}. Riparti da qui: dal progetto emerso, dai punti da rafforzare e dagli esercizi lasciati.\n\n${last.text}`;
+  else t+=`\n\nÈ la nostra prima sessione.`;
+  return t;
+}
+
+/* ---------- Report ---------- */
+function openReports(id){repFor=id;const a=byId(id);$('ms-r-sub').textContent=a?`Coach: ${a.name}`:'';$('ms-r-text').value='';$('ms-r-msg').textContent='';drawReports();open('ms-report');}
+function drawReports(){const reps=((P.reports||{})[repFor]||[]).slice().reverse();
+  $('ms-r-list').innerHTML=reps.length?`<h3 style="margin:0">Report salvati</h3>`+reps.map(r=>`<details class="ms-rep"><summary>${fmt(r.t)}</summary><pre>${safe(r.text)}</pre><button class="btn sm line" type="button" data-del="${r.t}">Elimina questo report</button></details>`).join(''):'<p class="note">Non hai ancora salvato report con questo coach.</p>';}
+$('ms-r-save').addEventListener('click',()=>{const t=$('ms-r-text').value.trim();if(t.length<40){$('ms-r-msg').textContent='Incolla il testo completo del report.';return;}
+  P.reports=P.reports||{};const l=P.reports[repFor]=P.reports[repFor]||[];l.push({t:Date.now(),text:t});while(l.length>20)l.shift();
+  if(save()){$('ms-r-text').value='';$('ms-r-msg').textContent='Report salvato ✓';drawReports();render();}});
+$('ms-r-list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Eliminare questo report?'))return;const l=(P.reports||{})[repFor]||[];const i=l.findIndex(r=>String(r.t)===b.dataset.del);if(i>=0){l.splice(i,1);save();drawReports();render();}});
+
+/* ---------- La sezione «Il mio spazio» ---------- */
+function render(){
+  const box=$('ms-box');if(!box)return;
+  if(!P||P.role==='ospite'){
+    box.innerHTML=`<div class="ms-head"><div><span class="smallcap">Il mio spazio</span><h2>Scegli i tuoi coach</h2><p>Dicci chi sei e scegli uno o più coach: ti accompagnano mentre decidi che cosa fare dopo il diploma, prima dei colloqui di selezione all'ITS Academy che sceglierai e, se vorrai, per tutto il corso di studi.</p></div></div>
+    <div class="ms-cta"><button class="btn" type="button" id="ms-start">Inizia: chi sei? →</button><a class="btn line" href="#catalogo">Prima voglio guardare il catalogo</a></div>
+    <p class="ms-note">I dati restano solo su questo dispositivo: nessuno li riceve. Prototipo della rete Making Tomorrow.</p>`;
+    $('ms-start').onclick=startWelcome;return;}
+  if(P.role==='docente'){
+    box.innerHTML=`<div class="ms-head"><div><span class="smallcap">Il mio spazio · Docente</span><h2>Benvenuto nel catalogo dei coach</h2><p>Come docente vedi il catalogo completo. Trovi tre modi di usare i coach in classe nella sezione dedicata; ogni scheda ha il DNA, le domande per cominciare, il quiz e le dispense quando ci sono.</p></div>
+    <div class="ms-tools"><button class="btn sm line" type="button" id="ms-change">Cambia profilo</button></div></div>
+    <div class="ms-cta"><a class="btn" href="#docenti">Come usarli in classe →</a><a class="btn line" href="#catalogo">Vai al catalogo</a></div>`;
+    $('ms-change').onclick=startWelcome;return;}
+  const list=(P.coaches||[]).map(byId).filter(Boolean);
+  const where=P.sit==='its'?((MT.ACADS.find(x=>x.id===P.academy)||{}).name||'ITS Academy'):P.sit==='superiori'?'Scuole superiori':'In cammino';
+  box.innerHTML=`<div class="ms-head"><div><span class="smallcap">Il mio spazio · ${safe(where)}</span><h2>Ciao ${safe(P.nome)}, ecco i tuoi coach</h2><p>Tocca «Inizia la sessione»: copia il DNA del coach, chi sei e l'ultimo report, poi incolla tutto come primo messaggio in Claude o ChatGPT. A fine sessione scrivi «chiudiamo» e salva qui il report.</p></div>
+    <div class="ms-tools"><button class="btn sm ghost" type="button" id="ms-ec">Cambia i coach</button><button class="btn sm line" type="button" id="ms-ep">Modifica profilo</button><button class="btn sm line" type="button" id="ms-dl">↓ I miei report</button><button class="btn sm warn" type="button" id="ms-del">Cancella profilo</button></div></div>
+    <div class="ms-coaches">${list.map(a=>{const r=(P.reports||{})[a.id]||[];return `<article class="ms-coach">${img(a)}<div class="ms-cb"><h3>${safe(a.name)}</h3><div class="ms-cat">${safe(a.category)}</div><div class="ms-last">${r.length?`${r.length} report · ultimo del ${fmt(r[r.length-1].t)}`:'Nessuna sessione salvata: sarà la prima'}</div>
+    <div class="ms-acts"><button class="btn sm" type="button" data-go="${safe(a.id)}">Inizia la sessione</button><button class="btn sm ghost" type="button" data-rep="${safe(a.id)}">Incolla il report</button><button class="btn sm line" type="button" data-card="${safe(a.id)}">Scheda</button></div></div></article>`;}).join('')}</div>
+    <div class="ms-msg" id="ms-msg" role="status"></div>
+    <p class="ms-note">Ogni chat riparte da zero: è il report che porti al coach a ricordargli il vostro percorso. I dati restano solo su questo dispositivo; se cambi telefono scarica prima i tuoi report.</p>`;
+  $('ms-ec').onclick=editCoaches;$('ms-ep').onclick=editProfile;
+  $('ms-del').onclick=()=>{if(!confirm('Cancellare il profilo, i coach scelti e tutti i report salvati su questo dispositivo?'))return;try{localStorage.removeItem(KEY);}catch(e){}P=null;render();};
+  $('ms-dl').onclick=()=>{const L=[];for(const a of list){for(const r of ((P.reports||{})[a.id]||[]))L.push(`===== ${a.name} · ${fmt(r.t)} =====\n\n${r.text}\n`);}if(!L.length){flash('Non ci sono ancora report da scaricare.');return;}const b=new Blob([`I miei report · Making Tomorrow · ${P.nome}\n\n`+L.join('\n')],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='I_miei_report_Making_Tomorrow.txt';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
+}
+$('ms-box').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){const a=byId(g.dataset.go);if(!a)return;copy(sessionText(a)).then(ok=>flash(ok?`DNA di ${a.name} copiato ✓ Apri Claude o ChatGPT e incollalo come primo messaggio.`:'Copia non riuscita: apri la scheda e copia il DNA a mano.'));return;}
+  const r=e.target.closest('[data-rep]');if(r){openReports(r.dataset.rep);return;}
+  const c=e.target.closest('[data-card]');if(c)MT.openDetail(c.dataset.card);});
+
+/* ---------- Pulsante nella scheda del coach ---------- */
+const ch=$('ms-choose');
+function syncChoose(){const cur=MT.current();if(!ch||!cur)return;const mine=P&&P.role==='allievo'&&(P.coaches||[]).includes(cur.id);ch.hidden=!(cur.prompt&&cur.prompt.trim())||(P&&P.role==='docente');ch.textContent=mine?'★ È un tuo coach · togli':'☆ Scegli come tuo coach';}
+if(ch){new MutationObserver(syncChoose).observe($('detail-overlay'),{attributes:true,attributeFilter:['hidden']});
+  ch.addEventListener('click',()=>{const cur=MT.current();if(!cur)return;
+    if(!P||P.role!=='allievo'){draft={nome:'',sit:'superiori',academy:'',coaches:[cur.id]};step2();open('ms-welcome');return;}
+    const i=P.coaches.indexOf(cur.id);if(i>=0)P.coaches.splice(i,1);else P.coaches.push(cur.id);save();syncChoose();render();});}
+
+render();
+if(!P&&!location.hash)setTimeout(startWelcome,700);
+})();
+</script>
+
 </body>
 </html>
