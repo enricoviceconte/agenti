@@ -248,7 +248,7 @@ details.redaz summary:after{content:"+";font-size:22px;color:var(--accent)}detai
 <div class="overlay" id="detail-overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="d-head"><div><span class="tag" id="detail-status"></span><h2 id="detail-title"></h2><div class="card-role" id="detail-subtitle"></div></div><button class="close" type="button" data-close="detail-overlay" aria-label="Chiudi">×</button></div>
   <div class="d-body" id="detail-content"></div>
-  <div class="d-actions"><button class="btn" id="send-file">Apri in ChatGPT o Claude</button><button class="btn ghost" id="copy-prompt">⧉ Copia il DNA</button><button class="btn ghost" type="button" id="ms-choose" hidden>☆ Scegli come tuo coach</button><button class="btn ghost" id="download-txt">↓ DNA .txt</button><button class="btn ghost" id="print-card">Stampa scheda</button><button class="btn line" id="edit-agent">Modifica</button><span class="status" id="detail-message" role="status"></span></div>
+  <div class="d-actions"><button class="btn" id="copy-prompt">Copia il DNA</button><button class="btn ghost" type="button" id="ms-choose" hidden>☆ Scegli come tuo coach</button><button class="btn ghost" id="download-txt">↓ DNA .txt</button><button class="btn ghost" id="print-card">Stampa scheda</button><button class="btn line" id="edit-agent">Modifica</button><span class="status" id="detail-message" role="status"></span></div>
 </div></div>
 
 <div class="overlay" id="editor-overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="editor-title">
@@ -1574,7 +1574,7 @@ function closeOverlay(id){$(id).hidden=true;if($('detail-overlay').hidden&&$('ed
 function openDetail(id){current=agents.find(a=>a.id===id);if(!current)return;const a=current,hasDNA=!!a.prompt.trim();
   $('detail-title').textContent=a.name;$('detail-subtitle').textContent=[a.category,a.role].filter(Boolean).join(' · ');
   $('detail-status').textContent=a.status;$('detail-status').className='tag '+statusClass(a.status);$('detail-message').textContent='';
-  $('copy-prompt').disabled=!hasDNA;$('send-file').disabled=!hasDNA;$('download-txt').disabled=!hasDNA;
+  $('copy-prompt').disabled=!hasDNA;$('download-txt').disabled=!hasDNA;
   $('detail-content').innerHTML=`<div class="d-layout"><div class="portrait ${tone(a.icon)}${a.image?' photo':''}">${a.image?`<img src="${safe(a.image)}" alt="Ritratto di ${safe(a.name)}" style="object-position:${safe(a.imagePos||'50% 25%')}">`:icon(a.icon)}</div><div>
     <div class="meta"><span><b>Academy:</b> ${safe(a.academies.map(acadName).join(', ')||'—')}</span><span><b>Versione:</b> ${safe(a.version)}</span>${a.style?`<span><b>Stile:</b> ${safe(a.style)}</span>`:''}</div>
     ${a.course?`<div class="blk"><strong>Percorso di riferimento</strong><p>${safe(a.course)}</p></div>`:''}
@@ -1584,30 +1584,15 @@ function openDetail(id){current=agents.find(a=>a.id===id);if(!current)return;con
     ${a.topics.length?`<h3>Che cosa conosce</h3><div class="chips">${a.topics.map(t=>`<span class="chip">${safe(t)}</span>`).join('')}</div>`:''}
     ${a.materials.length?`<h3>Dispense e materiali</h3><p class="note">Da leggere da soli o in classe. Puoi aprirli, scaricarli o mandarne il link.</p><div class="mats">${a.materials.map((m,i)=>`<div class="mat"><span class="mat-k">${safe(KINDS[kindOf(m.url)])}</span><div class="mat-t"><b>${safe(m.title)}</b>${m.note?`<span>${safe(m.note)}</span>`:''}</div><div class="mat-b"><a class="btn sm" href="${safe(absUrl(m.url))}" target="_blank" rel="noopener"${isFile(m.url)&&kindOf(m.url)!=='web'?' download':''}>${isFile(m.url)&&kindOf(m.url)!=='web'?'↓ Scarica':'Apri ↗'}</a><button class="btn sm ghost" data-share="${i}">Invia il link</button></div></div>`).join('')}</div>`:''}
     ${a.exercises.length?`<h3>Esercitazioni proposte</h3><ol class="ex">${a.exercises.map(t=>`<li>${safe(t)}</li>`).join('')}</ol>`:''}
-    ${a.starters.length?`<h3>Domande per cominciare</h3><p class="note">${hasDNA?'Il pulsante apre il coach in ChatGPT o Claude con questa domanda già pronta.':'Disponibili quando il DNA sarà pubblicato.'}</p><div class="starters">${a.starters.map((t,i)=>`<div class="starter"><span>«${safe(t)}»</span><button class="btn sm ghost" data-starter="${i}" ${hasDNA?'':'disabled'}>Apri con questa domanda</button></div>`).join('')}</div>`:''}
+    ${a.starters.length?`<h3>Domande per cominciare</h3><p class="note">${hasDNA?'Il pulsante copia il DNA seguito dalla domanda: incolla tutto come primo messaggio.':'Disponibili per la copia quando il DNA sarà pubblicato.'}</p><div class="starters">${a.starters.map((t,i)=>`<div class="starter"><span>«${safe(t)}»</span><button class="btn sm ghost" data-starter="${i}" ${hasDNA?'':'disabled'}>⧉ DNA + domanda</button></div>`).join('')}</div>`:''}
     ${a.caution?`<div class="warning"><b>Attenzione.</b> ${safe(a.caution)}</div>`:''}
     <h3>Il DNA del coach</h3>
-    ${hasDNA?`<p class="note"><b>Per iniziare:</b> tocca «Apri in ChatGPT o Claude». Dal telefono scegli l'app nel menu di condivisione: si apre una chat con il coach già allegato come file, completo. Dal computer il file si scarica: allegalo nella chat con la graffetta. Poi scrivi «Iniziamo». Evita di incollare il testo dal telefono: le app possono tagliarlo senza avvisare.</p><pre class="prompt" id="prompt-view"></pre>`:`<div class="pending"><b>DNA in preparazione.</b> Le istruzioni operative di questo coach sono in fase di stesura e saranno pubblicate in una prossima versione del catalogo. La scheda descrive già percorso, contenuti ed esercitazioni previste.</div>`}`;
+    ${hasDNA?`<p class="note">Copia il testo completo come primo messaggio nella chat, poi affida al coach un compito concreto.</p><pre class="prompt" id="prompt-view"></pre>`:`<div class="pending"><b>DNA in preparazione.</b> Le istruzioni operative di questo coach sono in fase di stesura e saranno pubblicate in una prossima versione del catalogo. La scheda descrive già percorso, contenuti ed esercitazioni previste.</div>`}`;
   if(hasDNA)$('prompt-view').textContent=a.prompt;
   openOverlay('detail-overlay');}
 
 function download(name,contents,type='text/plain;charset=utf-8'){const blob=new Blob([contents],{type}),url=URL.createObjectURL(blob),l=document.createElement('a');l.href=url;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true;}catch(e){const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}t.remove();return ok;}}
-
-/* ---------- Il coach come file allegato (evita i tagli del copia-incolla sul telefono) ---------- */
-function fileName(a){return (a.name||'coach').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_')+'_coach_Making_Tomorrow.txt';}
-function fileText(a,body,question){
-  const head=`ISTRUZIONI PER L'ASSISTENTE · LEGGI PRIMA DI TUTTO\nQuesto file contiene il DNA di ${a.name}, coach di Making Tomorrow (Rete degli ITS Academy della Campania). Da questo momento sei ${a.name}: segui tutte le istruzioni che seguono, fino alla riga «FINE DEL DNA». Non riassumere e non commentare il file. `+(question?`Presentati in poche righe come indicato nella sezione APERTURA e poi rispondi alla PRIMA DOMANDA che trovi in fondo.`:`Rispondi al messaggio che accompagna il file presentandoti come indicato nella sezione APERTURA.`)+` Se il testo non termina con la riga «FINE DEL DNA», avvisa subito che il file è arrivato incompleto e chiedi di caricarlo di nuovo.\n\n========================================\n\n`;
-  return head+body.trim()+(question?`\n\n---\n\nPRIMA DOMANDA\n${question}`:'')+`\n\nFINE DEL DNA\n`;}
-async function sendFile(a,body,question){
-  const name=fileName(a),text=fileText(a,body,question);
-  try{const f=new File([text],name,{type:'text/plain'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){
-      try{await navigator.share({files:[f],title:`${a.name} · coach Making Tomorrow`});return 'shared';}
-      catch(err){if(err&&err.name==='AbortError')return 'cancel';}}
-  }catch(e){}
-  download(name,text);return 'downloaded';}
-const SENT_MSG={shared:'Fatto ✓ Nell’app scrivi «Iniziamo» e invia.',downloaded:'File scaricato ✓ Apri ChatGPT o Claude, allega il file con la graffetta (o trascinalo nella chat) e scrivi «Iniziamo».',cancel:''};
 function flash(el,msg){el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent='';},4500);}
 
 $('search').addEventListener('input',render);$('category').addEventListener('change',render);$('academy-filter').addEventListener('change',render);
@@ -1616,11 +1601,10 @@ $('cards').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),
   if(o)openDetail(o.dataset.open);
   if(q&&!q.disabled){const a=agents.find(x=>x.id===q.dataset.quick);if(a){const orig=q.textContent;copy(dna(a)).then(ok=>{q.textContent=ok?'Copiato ✓':'Apri la scheda';setTimeout(()=>q.textContent=orig,2400);});}}});
 $('detail-content').addEventListener('click',async e=>{const sh=e.target.closest('[data-share]');if(sh&&current){const m=current.materials[+sh.dataset.share];if(!m)return;const url=absUrl(m.url),text=m.title+' · consigliato da '+current.name+' (Making Tomorrow)';if(navigator.share){try{await navigator.share({title:m.title,text,url});return;}catch(err){if(err&&err.name==='AbortError')return;}}copy(text+'\n'+url).then(ok=>flash($('detail-message'),ok?'Link copiato ✓ Incollalo in WhatsApp o in una mail.':'Copia non riuscita: '+url));return;}
-  const b=e.target.closest('[data-starter]');if(!b||!current||b.disabled)return;const s=current.starters[+b.dataset.starter];const r=await sendFile(current,dna(current),s);if(SENT_MSG[r])flash($('detail-message'),SENT_MSG[r]);});
+  const b=e.target.closest('[data-starter]');if(!b||!current||b.disabled)return;const s=current.starters[+b.dataset.starter];copy(dna(current)+'\n\n---\n\n'+s).then(ok=>flash($('detail-message'),ok?'DNA e domanda copiati ✓ Incollali nella chat.':'Copia non riuscita: seleziona il testo a mano.'));});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOverlay(o.id);}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('editor-overlay').hidden)closeOverlay('editor-overlay');else if(!$('detail-overlay').hidden)closeOverlay('detail-overlay');}});
-$('send-file').addEventListener('click',async()=>{if(!current||!current.prompt.trim())return;const r=await sendFile(current,dna(current));if(SENT_MSG[r])flash($('detail-message'),SENT_MSG[r]);});
 $('copy-prompt').addEventListener('click',()=>{if(current&&current.prompt.trim())copy(dna(current)).then(ok=>flash($('detail-message'),ok?'DNA copiato negli appunti ✓':'Copia non riuscita: seleziona il testo a mano.'));});
 $('download-txt').addEventListener('click',()=>{if(current&&current.prompt.trim())download(slug(current.name)+'_dna_v'+slug(current.version)+'.txt',dna(current));});
 $('print-card').addEventListener('click',()=>{document.body.classList.add('print-detail');window.print();});
@@ -1655,7 +1639,7 @@ $('template').addEventListener('click',()=>download('modello_scheda_assistente.j
 $('import').addEventListener('click',()=>$('file-input').click());
 $('file-input').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{if(file.size>4e6)throw Error('il file supera 4 MB');const next=normalize(JSON.parse(await file.text()));if(!confirm('Sostituire le '+agents.length+' schede attuali con le '+next.length+' importate?'))return;agents=next;persist();render();notice('Importati '+next.length+' coach. Per distribuirli scarica l’HTML aggiornato.');}catch(err){notice('Importazione non riuscita: '+err.message);}finally{e.target.value='';}});
 $('reset').addEventListener('click',()=>{if(!confirm('Eliminare le modifiche locali e tornare al catalogo contenuto nel file?'))return;try{localStorage.removeItem(KEY);}catch(e){}agents=normalize(seed);render();notice('Catalogo originale ripristinato.');});
-window.MT={agents:()=>agents,dna,openDetail,ACADS,current:()=>current,sendFile,SENT_MSG};
+window.MT={agents:()=>agents,dna,openDetail,ACADS,current:()=>current};
 render();
 })();
 </script>
@@ -1853,10 +1837,10 @@ function render(){
     $('ms-change').onclick=startWelcome;return;}
   const list=(P.coaches||[]).map(byId).filter(Boolean);
   const where=P.sit==='its'?((MT.ACADS.find(x=>x.id===P.academy)||{}).name||'ITS Academy'):P.sit==='superiori'?'Scuole superiori':'In cammino';
-  box.innerHTML=`<div class="ms-head"><div><span class="smallcap">Il mio spazio · ${safe(where)}</span><h2>Ciao ${safe(P.nome)}, ecco i tuoi coach</h2><p>Tocca «Inizia la sessione» e scegli ChatGPT o Claude: il coach arriva come file allegato, con chi sei e l'ultimo report. Scrivi «Iniziamo». A fine sessione scrivi «chiudiamo» e salva qui il report.</p></div>
+  box.innerHTML=`<div class="ms-head"><div><span class="smallcap">Il mio spazio · ${safe(where)}</span><h2>Ciao ${safe(P.nome)}, ecco i tuoi coach</h2><p>Tocca «Inizia la sessione»: copia il DNA del coach, chi sei e l'ultimo report, poi incolla tutto come primo messaggio in Claude o ChatGPT. A fine sessione scrivi «chiudiamo» e salva qui il report.</p></div>
     <div class="ms-tools"><button class="btn sm ghost" type="button" id="ms-ec">Cambia i coach</button><button class="btn sm line" type="button" id="ms-ep">Modifica profilo</button><button class="btn sm line" type="button" id="ms-dl">↓ I miei report</button><button class="btn sm warn" type="button" id="ms-del">Cancella profilo</button></div></div>
     <div class="ms-coaches">${list.map(a=>{const r=(P.reports||{})[a.id]||[];return `<article class="ms-coach">${img(a)}<div class="ms-cb"><h3>${safe(a.name)}</h3><div class="ms-cat">${safe(a.category)}</div><div class="ms-last">${r.length?`${r.length} report · ultimo del ${fmt(r[r.length-1].t)}`:'Nessuna sessione salvata: sarà la prima'}</div>
-    <div class="ms-acts"><button class="btn sm" type="button" data-go="${safe(a.id)}">Inizia la sessione</button><button class="btn sm ghost" type="button" data-gocopy="${safe(a.id)}">⧉ Copia</button><button class="btn sm ghost" type="button" data-rep="${safe(a.id)}">Incolla il report</button><button class="btn sm line" type="button" data-card="${safe(a.id)}">Scheda</button></div></div></article>`;}).join('')}</div>
+    <div class="ms-acts"><button class="btn sm" type="button" data-go="${safe(a.id)}">Inizia la sessione</button><button class="btn sm ghost" type="button" data-rep="${safe(a.id)}">Incolla il report</button><button class="btn sm line" type="button" data-card="${safe(a.id)}">Scheda</button></div></div></article>`;}).join('')}</div>
     <div class="ms-msg" id="ms-msg" role="status"></div>
     <p class="ms-note">Ogni chat riparte da zero: è il report che porti al coach a ricordargli il vostro percorso. I dati restano solo su questo dispositivo; se cambi telefono scarica prima i tuoi report.</p>`;
   $('ms-ec').onclick=editCoaches;$('ms-ep').onclick=editProfile;
@@ -1864,8 +1848,7 @@ function render(){
   $('ms-dl').onclick=()=>{const L=[];for(const a of list){for(const r of ((P.reports||{})[a.id]||[]))L.push(`===== ${a.name} · ${fmt(r.t)} =====\n\n${r.text}\n`);}if(!L.length){flash('Non ci sono ancora report da scaricare.');return;}const b=new Blob([`I miei report · Making Tomorrow · ${P.nome}\n\n`+L.join('\n')],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='I_miei_report_Making_Tomorrow.txt';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
 }
 $('ms-box').addEventListener('click',e=>{
-  const gc=e.target.closest('[data-gocopy]');if(gc){const a=byId(gc.dataset.gocopy);if(!a)return;copy(sessionText(a)).then(ok=>flash(ok?`DNA di ${a.name} copiato ✓ Incollalo come primo messaggio in Claude o ChatGPT.`:'Copia non riuscita: usa «Inizia la sessione».'));return;}
-    const g=e.target.closest('[data-go]');if(g){const a=byId(g.dataset.go);if(!a)return;MT.sendFile(a,sessionText(a)).then(r=>{if(MT.SENT_MSG[r])flash(MT.SENT_MSG[r]);});return;}
+  const g=e.target.closest('[data-go]');if(g){const a=byId(g.dataset.go);if(!a)return;copy(sessionText(a)).then(ok=>flash(ok?`DNA di ${a.name} copiato ✓ Apri Claude o ChatGPT e incollalo come primo messaggio.`:'Copia non riuscita: apri la scheda e copia il DNA a mano.'));return;}
   const r=e.target.closest('[data-rep]');if(r){openReports(r.dataset.rep);return;}
   const c=e.target.closest('[data-card]');if(c)MT.openDetail(c.dataset.card);});
 
