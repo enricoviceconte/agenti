@@ -1641,6 +1641,8 @@ $('file-input').addEventListener('change',async e=>{const file=e.target.files&&e
 $('reset').addEventListener('click',()=>{if(!confirm('Eliminare le modifiche locali e tornare al catalogo contenuto nel file?'))return;try{localStorage.removeItem(KEY);}catch(e){}agents=normalize(seed);render();notice('Catalogo originale ripristinato.');});
 window.MT={agents:()=>agents,dna,openDetail,ACADS,current:()=>current};
 render();
+// apertura diretta di una scheda dal QR: ?coach=<id> oppure #<id>
+{const q=(new URLSearchParams(location.search).get('coach')||location.hash.slice(1)||'').toLowerCase();if(q&&agents.some(a=>a.id===q))openDetail(q);}
 })();
 </script>
 <div class="install" id="install" hidden role="region" aria-label="Installa l'app">
