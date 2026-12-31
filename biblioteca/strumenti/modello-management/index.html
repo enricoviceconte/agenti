@@ -113,7 +113,7 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
     </div>
     <div class="card">
       <h2>Porta il profilo nel percorso</h2>
-      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci, oppure sulla <a href="https://padlet.com/enricoviceconte/bacheca-delle-analisi-quadri-asia-s126wfsjjtcbgiyl9dwm" target="_blank" rel="noopener">Bacheca delle analisi</a>, comune alle tre edizioni del corso, nella colonna «Il modello di management di ASIA»: la prima riga diventa il titolo del post, e indica la tua edizione. Nessun dato viene inviato da questa pagina.</p>
+      <p>Copia il risultato e incollalo nella chat di Job, il coach del percorso, per ragionarci, oppure sulla <a href="https://padlet.com/enricoviceconte/bacheca-delle-analisi-quadri-asia-s126wfsjjtcbgiyl9dwm" target="_blank" rel="noopener">Bacheca delle analisi</a>, comune alle tre edizioni del corso, nella colonna «Il modello di management di ASIA»: la prima riga diventa il titolo del post, e indica la tua edizione. Nessun dato viene inviato da questa pagina.</p>
       <div class="acts"><button class="btn" id="copy">Copia il risultato</button><button class="btn s" id="reset">Ricomincia</button></div>
       <div class="ok" id="ok" role="status"></div>
     </div>
@@ -191,7 +191,7 @@ $("copy").onclick=async()=>{
   let ed="";try{ed=localStorage.getItem("stoa-asia-edizione")||""}catch(_){}
   if(ed)lines.splice(1,0,"Edizione "+ed+" del corso");
   const txt=lines.join("\n");
-  try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo o sulla Bacheca delle analisi."}
+  try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Job o sulla Bacheca delle analisi."}
   catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}
 };
 $("reset").onclick=()=>{st={now:{},to:{},note:{}};DIMS.forEach(d=>$("n-"+d.id).value="");save();$("ok").textContent="";draw()};
