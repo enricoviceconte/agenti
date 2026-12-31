@@ -8,7 +8,7 @@ Regole comuni: aula protetta (niente voti), nessun dato personale o riservato, r
 
 | Coach | Corso | Lezione | Stato |
 |---|---|---|---|
-| Linking Pin | ASIA Napoli · Percorso manageriale quadri | 1ª giornata · dalla strategia all'esecuzione | v0.2 pilota |
+| Linking Pin | ASIA Napoli · Percorso manageriale quadri | 1ª giornata · dalla strategia all'esecuzione | v0.3 pilota |
 | (da scrivere) | ASIA Napoli · Percorso manageriale quadri | 2ª giornata · processi, progetti, RACI | in preparazione |
 | (da scrivere) | EAV · Leadership Performance | Modulo 1 | in preparazione |
 
