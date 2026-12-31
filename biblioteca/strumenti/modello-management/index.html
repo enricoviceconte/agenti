@@ -104,7 +104,7 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
     </div>
     <div class="card">
       <h2>Porta il profilo nel percorso</h2>
-      <p>Copia il risultato e incollalo nella chat del Coach di percorso per ragionarci, oppure sulla Bacheca delle idee del tuo gruppo, nella colonna «Che cosa mi porto via» o «Idee per ASIA». Nessun dato viene inviato da questa pagina.</p>
+      <p>Copia il risultato e incollalo nella chat del Coach di percorso per ragionarci, oppure sulla Bacheca delle idee del tuo gruppo, nella colonna «La mia percezione del cambiamento»: la prima riga diventa il titolo del post. Nessun dato viene inviato da questa pagina.</p>
       <div class="acts"><button class="btn" id="copy">Copia il risultato</button><button class="btn s" id="reset">Ricomincia</button></div>
       <div class="ok" id="ok" role="status"></div>
     </div>
@@ -115,13 +115,13 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 <script>
 {
 const DIMS=[
- {g:"MEZZI",id:"coord",name:"Coordinamento delle attività",sul:"sul coordinamento delle attività",l:"Burocrazia",le:"regole e procedure",r:"Partecipazione",re:"adattamento e iniziativa di chi esegue",
+ {g:"MEZZI",id:"coord",name:"Coordinamento delle attività",sul:"sul coordinamento delle attività",short:"coordinamento",l:"Burocrazia",le:"regole e procedure",r:"Partecipazione",re:"adattamento e iniziativa di chi esegue",
   info:"Come si tengono insieme le attività di ogni giorno. Da un lato regole, procedure e moduli che dicono a ciascuno che cosa fare; dall'altro squadre che si coordinano tra loro, si adattano e prendono iniziativa. La burocrazia dà prevedibilità e controllo; la partecipazione dà velocità e adattamento, ma chiede fiducia e competenza."},
- {g:"",id:"dec",name:"Decisioni",sul:"sulle decisioni",l:"Gerarchia",le:"decide chi sta in alto",r:"Sapere collettivo",re:"decide chi conosce il problema",
+ {g:"",id:"dec",name:"Decisioni",sul:"sulle decisioni",short:"decisioni",l:"Gerarchia",le:"decide chi sta in alto",r:"Sapere collettivo",re:"decide chi conosce il problema",
   info:"Chi prende le decisioni e su che cosa si basa. Da un lato la catena gerarchica: decide il capo, gli altri eseguono. Dall'altro il sapere collettivo: si usa la conoscenza di chi sta vicino ai problemi, sul territorio, in officina, negli impianti. La gerarchia è chiara e rapida nelle emergenze; il sapere collettivo vede di più, ma richiede canali per far salire le informazioni."},
- {g:"FINI",id:"obi",name:"Obiettivi",sul:"sugli obiettivi",l:"Allineamento",le:"obiettivi legati ai risultati",r:"Obliquità",re:"risultati attraverso fini più ampi",
+ {g:"FINI",id:"obi",name:"Obiettivi",sul:"sugli obiettivi",short:"obiettivi",l:"Allineamento",le:"obiettivi legati ai risultati",r:"Obliquità",re:"risultati attraverso fini più ampi",
   info:"Come si fissano gli obiettivi. Con l'allineamento ogni obiettivo è collegato direttamente a un risultato misurabile, a cascata dall'alto. Con l'obliquità si perseguono fini più ampi (la qualità del servizio, il rapporto con i cittadini, la cura della città) e i risultati arrivano come conseguenza. L'allineamento è misurabile; l'obliquità dà senso, ma è più difficile da controllare."},
- {g:"",id:"mot",name:"Motivazione",sul:"sulla motivazione",l:"Estrinseca",le:"incentivi, controlli, carriera",r:"Intrinseca",re:"senso, orgoglio, crescita",
+ {g:"",id:"mot",name:"Motivazione",sul:"sulla motivazione",short:"motivazione",l:"Estrinseca",le:"incentivi, controlli, carriera",r:"Intrinseca",re:"senso, orgoglio, crescita",
   info:"Che cosa spinge le persone a fare bene il lavoro. La motivazione estrinseca viene da fuori: premi, sanzioni, controlli, avanzamenti. Quella intrinseca viene dal lavoro stesso: il senso di ciò che si fa, l'orgoglio professionale, il lavoro ben fatto anche quando nessuno guarda. Servono entrambe; conta quale delle due il modello mette al centro."}
 ];
 const KEY="stoa-modello-management-asia";
@@ -175,7 +175,8 @@ const setMode=m=>{mode=m;$("m-now").setAttribute("aria-pressed",String(m==="now"
 $("m-now").onclick=()=>setMode("now");$("m-to").onclick=()=>setMode("to");
 DIMS.forEach(d=>{const t=$("n-"+d.id);t.value=st.note[d.id]||"";t.addEventListener("input",()=>{st.note[d.id]=t.value;save()})});
 $("copy").onclick=async()=>{
-  const lines=["Il mio profilo del modello di management di ASIA (scala 1 tradizionale – 4 innovativa, secondo Birkinshaw)"];
+  const sg=d=>{const a=st.now[d.id],b=st.to[d.id];if(!a||!b)return d.short+" —";const g=b-a;return d.short+" "+(g>0?"+":"")+g};
+  const lines=["Il mio profilo: "+DIMS.map(sg).join(", "),"(modello di management di ASIA secondo Birkinshaw, scala 1 tradizionale – 4 innovativa)"];
   DIMS.forEach(d=>{lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): oggi ${st.now[d.id]||"—"}, a tendere ${st.to[d.id]||"—"}`+(st.note[d.id]?`. Esempio: ${st.note[d.id].trim()}`:""))});
   lines.push($("verdict").textContent);
   const txt=lines.join("\n");
