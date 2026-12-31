@@ -188,6 +188,8 @@ $("copy").onclick=async()=>{
   const lines=["Il mio profilo: "+DIMS.map(sg).join(", "),"(modello di management di ASIA secondo Birkinshaw, scala 1 tradizionale – 4 innovativa)"];
   DIMS.forEach(d=>{lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): oggi ${st.now[d.id]||"—"}, a tendere ${st.to[d.id]||"—"}`+(st.note[d.id]?`. Esempio: ${st.note[d.id].trim()}`:""))});
   lines.push($("verdict").textContent);
+  let ed="";try{ed=localStorage.getItem("stoa-asia-edizione")||""}catch(_){}
+  if(ed)lines.splice(1,0,"Edizione "+ed+" del corso");
   const txt=lines.join("\n");
   try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo o sulla Bacheca delle analisi."}
   catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}

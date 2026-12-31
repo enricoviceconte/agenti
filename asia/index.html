@@ -31,6 +31,11 @@ h2{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 .card span{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:3px}
 .how{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--muted);font-size:15px}
 .how b{color:var(--ink)}
+.ed{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ed p{margin:0 0 2px;flex-basis:100%;font-weight:700}
+.ed small{flex-basis:100%;color:var(--muted);font-size:14px}
+.eb{flex:1 1 0;white-space:nowrap;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:9px 6px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.eb[aria-pressed=true]{background:var(--acc);color:#fff}
 .foot{margin-top:30px;color:var(--muted);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -42,6 +47,14 @@ h2{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
   <p>Tutto quello che serve tra un'aula e l'altra, in un solo posto: il coach virtuale del percorso, gli specialisti, gli strumenti di analisi e le due bacheche comuni alle tre edizioni del corso.</p>
 </div></header>
 <main>
+  <h2>La tua edizione del corso</h2>
+  <div class="ed" role="group" aria-label="Edizione del corso">
+    <p>A quale edizione partecipi?</p>
+    <button type="button" class="eb" data-ed="1" aria-pressed="false">Edizione 1</button>
+    <button type="button" class="eb" data-ed="2" aria-pressed="false">Edizione 2</button>
+    <button type="button" class="eb" data-ed="3" aria-pressed="false">Edizione 3</button>
+    <small id="ed-msg">Sceglila una volta: il telefono la ricorda e gli strumenti di analisi la aggiungono al risultato che copi. Sulle bacheche ti verrà chiesta di nuovo, perché sono un'altra applicazione.</small>
+  </div>
   <h2>Il coach del percorso</h2>
   <div class="grid">
     <a class="card big" href="../biblioteca/?coach=massimo"><div class="ic">M</div><div><b>Massimo</b><span>L'assistente virtuale del docente, a qualunque ora: copia il suo DNA in una chat di Claude o ChatGPT e parti da una situazione del tuo lavoro.</span></div></a>
@@ -62,8 +75,11 @@ h2{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
     <a class="card" href="https://padlet.com/enricoviceconte/bacheca-delle-analisi-quadri-asia-s126wfsjjtcbgiyl9dwm" target="_blank" rel="noopener"><div class="ic alt">▥</div><div><b>Bacheca delle analisi</b><span>Qui incolli il risultato degli strumenti di analisi.</span></div></a>
   </div>
   <h2>Come si usa</h2>
-  <div class="how"><b>Anonimo e senza account.</b> Le bacheche non chiedono registrazione e non mostrano chi scrive: indica solo la tua edizione del corso. Gli strumenti non inviano dati: le scelte restano sul tuo telefono finché non le copi. Con il coach, scrivi «chiudiamo» a fine sessione per avere il report, e incollalo la volta successiva per ripartire da lì. Non scrivere mai nomi di colleghi o cittadini.</div>
+  <div class="how"><b>Anonimo e senza account.</b> Le bacheche non chiedono registrazione e non mostrano chi scrive: indica solo la tua edizione del corso, anche lì. Gli strumenti non inviano dati: le scelte restano sul tuo telefono finché non le copi. Con il coach, scrivi «chiudiamo» a fine sessione per avere il report, e incollalo la volta successiva per ripartire da lì. Non scrivere mai nomi di colleghi o cittadini.</div>
   <p class="foot">Stoà · Istituto di Studi per la Direzione e Gestione d'Impresa · Percorso manageriale per i quadri di ASIA Napoli · docente Enrico Viceconte</p>
 </main>
+<script>{const K="stoa-asia-edizione",bs=[...document.querySelectorAll(".eb")],m=document.getElementById("ed-msg");let e="";try{e=localStorage.getItem(K)||""}catch(_){}
+const show=()=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ed===e)));if(e)m.textContent="Edizione "+e+" salvata su questo telefono: gli strumenti di analisi la aggiungono al risultato che copi. Sulle bacheche indicala di nuovo, perché sono un'altra applicazione."};
+bs.forEach(b=>b.onclick=()=>{e=b.dataset.ed;try{localStorage.setItem(K,e)}catch(_){}show()});show()}</script>
 </body>
 </html>

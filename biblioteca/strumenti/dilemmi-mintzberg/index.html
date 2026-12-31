@@ -209,6 +209,8 @@ $("copy").onclick=async()=>{
   sel.forEach(d=>{const cs=st.now[d.id]&&st.to[d.id]&&st.now[d.id]!==st.to[d.id]?(st.cause[d.id]||[]):[];const m=cs.filter(k=>CAUSES.me.some(x=>x[0]===k)).map(k=>CL[k]),o=cs.filter(k=>CAUSES.org.some(x=>x[0]===k)).map(k=>CL[k]);
     lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): riesco ${st.now[d.id]||"—"}, dovrei ${st.to[d.id]||"—"}`+(m.length?`. Dipende da me: ${m.join("; ")}`:"")+(o.length?`. Dipende dall'organizzazione: ${o.join("; ")}`:"")+(st.note[d.id]&&cs.length+1?(st.note[d.id].trim()?`. Esempio: ${st.note[d.id].trim()}`:""):""))});
   lines.push($("verdict").textContent);
+  let ed="";try{ed=localStorage.getItem("stoa-asia-edizione")||""}catch(_){}
+  if(ed)lines.splice(1,0,"Edizione "+ed+" del corso");
   const txt=lines.join("\n");
   try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo o nella colonna «I miei dilemmi» della Bacheca delle analisi."}
   catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}
