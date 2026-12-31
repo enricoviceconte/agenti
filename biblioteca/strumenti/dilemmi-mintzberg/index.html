@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I dilemmi del lavoro manageriale</title>
+<meta name="claude:search" content="Strumento interattivo di autodiagnosi sui dieci dilemmi del lavoro manageriale di Mintzberg: per ciascuno si segna dove il quadro si sente a suo agio e dove il lavoro di solito lo porta, e si legge lo scarto. Toni crimson su fondo carta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f4f2;--paper:#fff;--ink:#2a1a1d;--muted:#6e5f61;--line:#e8dfe0;--acc:#a51c30;--acc2:#7d1424;--rose:#e8a0aa;--pale:#f8e9eb;--deep:#4a0f19}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--deep);color:#fff;padding:34px 20px 30px}
+.top .w{max-width:1000px;margin:auto}
+.top small{color:var(--rose);font-weight:700;font-size:14px}
+.top h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:8px 0 12px;font-weight:800;letter-spacing:-.02em}
+.top p{margin:0;max-width:680px;color:#f0dfe2}
+</style>
+<header class="top"><div class="w">
+  <small>Stoà · Percorso manageriale quadri ASIA Napoli</small>
+  <h1>I dilemmi del tuo lavoro manageriale</h1>
+  <p>Henry Mintzberg descrive il lavoro del manager come una serie di dilemmi che non si risolvono una volta per tutte: si gestiscono, scegliendo ogni volta dove stare tra due poli, ciascuno con il suo prezzo. Per ogni dilemma segna dove ti trovi a tuo agio, cioè come lavoreresti se potessi scegliere, e dove ti porta di solito il lavoro. Lo scarto tra i due segni ti dice dove fai più fatica.</p>
+</div></header>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+.mode{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px #2a1a1d14}
+.mode span{font-weight:700;margin-right:4px}
+.tog{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.tog[aria-pressed=true]{background:var(--acc);color:#fff}
+.tog.t2{border-color:var(--deep);color:var(--deep)}
+.tog.t2[aria-pressed=true]{background:var(--deep);color:#fff}
+.dot-now,.dot-to{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dot-now{background:var(--acc)}.dot-to{background:#fff;border:3px solid var(--deep)}
+.tog[aria-pressed=true] .dot-to{border-color:#fff;background:var(--deep)}
+.tog[aria-pressed=true] .dot-now{background:#fff}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.chart{position:relative;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 18px 18px}
+.chart svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.grp{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--acc);margin:18px 0 2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.grp+.row{border-top:0}
+.dim{position:relative;z-index:3;grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dim b{font-size:18px}
+.dim button{border:0;background:none;color:var(--acc);font-size:14px;font-weight:700;padding:6px 0;min-height:32px}
+.pole{font-size:15px;line-height:1.3}
+.pole.l{text-align:right}
+.pole strong{display:block;font-size:16px}
+.pole em{font-style:normal;color:var(--muted);font-size:13px}
+.scale{display:flex;gap:10px;position:relative;z-index:2}
+.cell{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;position:relative;color:var(--muted);font-weight:700;font-size:13px}
+.cell:hover{border-color:var(--rose)}
+.cell .m{position:absolute;inset:6px;border-radius:50%}
+.cell.now .m.a{background:var(--acc)}
+.cell.to .m.b{border:4px solid var(--deep);background:#fff}
+.cell.now.to .m.a{inset:12px}
+.cell.now.to .m.b{inset:3px;background:transparent}
+.cell.now,.cell.to{color:transparent}
+.info{position:relative;z-index:3;grid-column:1/-1;background:var(--pale);border-radius:12px;padding:12px 14px;font-size:15px}
+.info[hidden]{display:none}
+.note{grid-column:1/-1;position:relative;z-index:3}
+.note textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fdfbfa}
+@media(max-width:640px){.mode{gap:8px;padding:8px}.mode span{display:none}.tog{flex:1;justify-content:center;font-size:14px;padding:8px 10px}.chart svg.lines{display:none}.row{grid-template-columns:1fr;gap:8px}.pole.l{text-align:left}.scale{justify-content:space-between}.cell{width:52px;height:52px}.pole.r{text-align:right}}
+</style>
+<main>
+  <p class="hint top-hint">Nessun polo è migliore dell'altro: 1 = tutto verso il polo di sinistra, 4 = tutto verso quello di destra. Tocca un cerchio per segnarlo, toccalo di nuovo per toglierlo. Pensa alle ultime settimane di lavoro.</p>
+  <div class="wrap">
+  <div class="mode" role="group" aria-label="Che cosa stai segnando">
+    <span>Stai segnando:</span>
+    <button class="tog" id="m-now" aria-pressed="true"><i class="dot-now"></i>Dove sto a mio agio</button>
+    <button class="tog t2" id="m-to" aria-pressed="false"><i class="dot-to"></i>Dove mi porta il lavoro</button>
+  </div>
+  <div class="chart" id="chart"><svg class="lines" id="lines" aria-hidden="true"></svg></div>
+  </div>
+
+<style>
+.res{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.gap:first-of-type{border-top:0}
+.gap .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:6px;position:relative}
+.gap .bar i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--acc)}
+.gap .v{font-weight:800;color:var(--acc)}
+.big{font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:700;background:var(--ink);color:#fff}
+.btn.s{background:var(--pale);color:var(--acc2)}
+.ok{color:var(--acc);font-weight:700;font-size:14px;min-height:20px}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+</style>
+  <section class="res">
+    <div class="card">
+      <h2>Dove il lavoro ti allontana dalla tua zona di agio</h2>
+      <div id="gaps"></div>
+      <p class="big" id="verdict"></p>
+    </div>
+    <div class="card">
+      <h2>Porta il profilo nel percorso</h2>
+      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci: che cosa ti costa quello scarto, e che cosa servirebbe per ridurlo. Se il docente lo chiede, portalo sulla Bacheca delle idee del tuo gruppo, nella colonna indicata in aula: la prima riga diventa il titolo del post. Nessun dato viene inviato da questa pagina.</p>
+      <div class="acts"><button class="btn" id="copy">Copia il risultato</button><button class="btn s" id="reset">Ricomincia</button></div>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </section>
+  <p class="foot">Dilemmi tratti da H. Mintzberg, «Managing» (2009), nella lettura di Enrico Viceconte. Strumento didattico di Stoà per il percorso manageriale dei quadri di ASIA Napoli: le scelte restano nel tuo browser.</p>
+</main>
+
+<script>
+{
+const DIMS=[{g:"",id:"veloce",name:"Velocità",sul:"sulla velocità",short:"velocità",l:"Veloce",le:"decidere e rispondere subito",r:"Accurato",re:"approfondire, verificare i dettagli",info:"Essere veloci senza essere superficiali. Il servizio chiede risposte immediate: un mezzo fermo, una strada non pulita, una segnalazione. Ma la fretta porta errori e lavoro da rifare. Stare sul polo veloce dà reattività; stare su quello accurato dà qualità, a costo di tempo."},
+{g:"",id:"piani",name:"Incendi e pianificazione",sul:"tra incendi e pianificazione",short:"pianificare",l:"Risolvere i problemi",le:"spegnere gli incendi di oggi",r:"Impostare e pianificare",re:"eliminare le cause a monte",info:"Trovare il tempo per pianificare quando il tempo è assorbito dall'imprevisto. Molti quadri vorrebbero smettere di spegnere incendi ogni giorno e lavorare alla soluzione radicale dei problemi a monte, ma il tempo non basta mai. Gli incendi vanno spenti; ma se non si pianifica, domani ce ne saranno altrettanti."},
+{g:"",id:"analisi",name:"Analisi e sintesi",sul:"tra analisi e sintesi",short:"analisi",l:"Analisi",le:"scomporre il problema nei dettagli",r:"Sintesi",re:"vedere il quadro d'insieme",info:"Scomporre e ricomporre i problemi, restando in contatto con le cose ma abbastanza distanti da vederle con obiettività. L'analisi entra nel dettaglio di un turno, di un giro, di un impianto; la sintesi vede come le parti si tengono. Chi sta solo nel dettaglio perde la direzione; chi sta solo in alto perde il contatto."},
+{g:"",id:"delega",name:"Delega",sul:"sulla delega",short:"delega",l:"Fare da sé",le:"tenere in mano le cose",r:"Delegare",re:"affidare e condividere",info:"Accentrare, sovraccaricandosi, o delegare, disperdendo informazione e controllo. Fare da sé dà sicurezza sul risultato ma toglie tempo e non fa crescere i collaboratori; delegare libera tempo e responsabilizza, ma chiede fiducia e un buon passaggio di informazioni."},
+{g:"",id:"numeri",name:"Numeri e giudizio",sul:"tra numeri e giudizio",short:"numeri",l:"Misurare",le:"valutare con i numeri",r:"Stimare",re:"giudicare ciò che non si misura",info:"Misurare le cose, ma cavarsela con ciò che non si misura o si misura male. Tonnellate, percorrenze, tempi di fermo si contano; la qualità percepita dai cittadini, il clima della squadra, l'impegno no, o solo in parte. I numeri danno oggettività; il giudizio coglie quello che i numeri non dicono."},
+{g:"",id:"ordine",name:"Ordine e imprevisto",sul:"tra ordine e imprevisto",short:"ordine",l:"Ordinare",le:"standardizzare, procedure",r:"Gestire l'eccezione",re:"ciò che non è standard",info:"Perseguire l'ordine in un lavoro inevitabilmente esposto al disordine. Procedure, standard e turni ben definiti rendono il servizio prevedibile; ma il lavoro in città è pieno di eccezioni: eventi, guasti, meteo, segnalazioni. Chi ama l'ordine soffre l'imprevisto; chi vive di eccezioni fatica con gli standard."},
+{g:"",id:"controllo",name:"Controllo",sul:"sul controllo",short:"controllo",l:"Controllare molto",le:"verificare di persona",r:"Lasciar controllare",re:"supervisionare, fidarsi",info:"Controllare senza rinunciare a un certo disordine controllato. Il controllo stretto riduce gli errori ma scoraggia l'iniziativa e consuma tempo; lasciare che la squadra si controlli da sé fa crescere responsabilità e autonomia, ma richiede di accettare qualche errore."},
+{g:"",id:"rassicurare",name:"Sicurezza e complessità",sul:"tra rassicurazione e complessità",short:"rassicurare",l:"Rassicurare",le:"semplificare, dare certezze",r:"Mostrare la complessità",re:"dire quanto è incerto",info:"Dare sicurezza senza presunzione, sapendo quanto la situazione è incerta. La squadra ha bisogno di un capo che trasmetta fiducia e indicazioni chiare; ma semplificare troppo, o promettere ciò che non dipende da noi, fa perdere credibilità quando le cose vanno diversamente."},
+{g:"",id:"tempestivo",name:"Tempismo",sul:"sul tempismo",short:"tempismo",l:"Tempestivo",le:"agire subito",r:"Riflessivo",re:"aspettare di capire",info:"Agire con tempestività senza anticipare troppo. Muoversi subito evita che i problemi crescano; aspettare permette di capire meglio e non sprecare energie su falsi allarmi. Il costo dell'uno è l'errore per fretta, quello dell'altro è arrivare tardi."},
+{g:"",id:"cambiamento",name:"Cambiamento e stabilità",sul:"tra cambiamento e stabilità",short:"cambiamento",l:"Cambiare",le:"promuovere il nuovo",r:"Stabilizzare",re:"garantire continuità",info:"Promuovere il cambiamento quando l'organizzazione ha bisogno anche di continuità. Un'azienda che rinnova il suo modello chiede ai quadri di portare novità; ma il servizio deve uscire ogni giorno, senza interruzioni. Chi spinge troppo sul nuovo rischia di destabilizzare; chi difende solo la continuità rischia di frenare."}];
+const KEY="stoa-dilemmi-mintzberg-asia";
+let st={now:{},to:{},note:{}},mode="now";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.now)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chart=$("chart");
+chart.insertAdjacentHTML("beforeend",DIMS.map(d=>`${d.g?`<div class="grp">${d.g}</div>`:""}
+ <div class="row" data-d="${d.id}">
+  <div class="dim"><b>${d.name}</b><button type="button" data-info="${d.id}" aria-expanded="false">Che cosa significa</button></div>
+  <div class="pole l"><strong>${d.l}</strong><em>${d.le}</em></div>
+  <div class="scale" role="group" aria-label="${d.name}, da 1 ${d.l} a 4 ${d.r}">${[1,2,3,4].map(v=>`<button type="button" class="cell" data-d="${d.id}" data-v="${v}" aria-label="${d.name}: ${v}"><span class="m a"></span><span class="m b"></span>${v}</button>`).join("")}</div>
+  <div class="pole r"><strong>${d.r}</strong><em>${d.re}</em></div>
+  <div class="info" id="i-${d.id}" hidden>${d.info}</div>
+  <div class="note"><textarea id="n-${d.id}" placeholder="Che cosa ti tiene lontano dalla tua zona di agio? (facoltativo, senza nomi)" aria-label="Nota su ${d.name}"></textarea></div>
+ </div>`).join(""));
+
+function draw(){
+  document.querySelectorAll(".cell").forEach(c=>{const d=c.dataset.d,v=+c.dataset.v;c.classList.toggle("now",st.now[d]===v);c.classList.toggle("to",st.to[d]===v);
+    c.setAttribute("aria-pressed",String((mode==="now"?st.now[d]:st.to[d])===v))});
+  lines();gaps();
+}
+function lines(){
+  const svg=$("lines"),box=chart.getBoundingClientRect();
+  svg.setAttribute("viewBox",`0 0 ${box.width} ${box.height}`);
+  const pts=k=>DIMS.map(d=>{const v=st[k][d.id];if(!v)return null;const c=chart.querySelector(`.cell[data-d="${d.id}"][data-v="${v}"]`).getBoundingClientRect();return [c.left-box.left+c.width/2,c.top-box.top+c.height/2]});
+  const path=(p,col,dash)=>{let s="",segs=[];p.forEach(q=>{if(q){s+=(s?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}else if(s){segs.push(s);s=""}});if(s)segs.push(s);
+    return segs.map(x=>`<path d="${x}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="2 10"':''} opacity=".85"/>`).join("")};
+  svg.innerHTML=path(pts("to"),"#4a0f19",true)+path(pts("now"),"#a51c30",false);
+}
+function gaps(){
+  let html="",maxg=-1,maxd=null,done=0;
+  DIMS.forEach(d=>{const a=st.now[d.id],b=st.to[d.id];if(a&&b){done++;const g=b-a;if(Math.abs(g)>maxg){maxg=Math.abs(g);maxd=d}
+    const lo=Math.min(a,b),hi=Math.max(a,b);
+    html+=`<div class="gap"><span>${d.name}: agio ${a}, lavoro ${b}</span><span class="v">${g>0?"+":""}${g}</span><div class="bar"><i style="left:${(lo-1)/3*100}%;width:${Math.max((hi-lo)/3*100,1.5)}%"></i></div></div>`}
+    else html+=`<div class="gap"><span>${d.name}: ${a?"agio "+a:"agio —"}, ${b?"lavoro "+b:"lavoro —"}</span><span class="v">·</span></div>`});
+  $("gaps").innerHTML=html;
+  const big=DIMS.filter(d=>st.now[d.id]&&st.to[d.id]&&Math.abs(st.to[d.id]-st.now[d.id])>=2).length;
+  $("verdict").textContent=done<3?"Segna i due punti su almeno tre dilemmi per vedere dove il lavoro ti allontana dalla tua zona di agio.":
+    maxg===0?"Sui dilemmi che hai segnato il lavoro ti chiede di stare dove stai a tuo agio. Una buona notizia, oppure un segnale che la zona di agio non viene mai messa alla prova: chiediti quale delle due.":
+    `La tensione più forte è ${maxd.sul}: il lavoro ti porta verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.r:maxd.l}», tu staresti più a tuo agio verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.l:maxd.r}».`+(big>1?` Gli scarti ampi (2 o più) sono ${big}.`:"")+(done<10?` Hai segnato ${done} dilemmi su 10.`:"");
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".cell");
+  if(c){const d=c.dataset.d,v=+c.dataset.v;st[mode][d]=st[mode][d]===v?undefined:v;save();draw();return}
+  const b=e.target.closest("[data-info]");
+  if(b){const p=$("i-"+b.dataset.info);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));b.textContent=p.hidden?"Che cosa significa":"Chiudi";lines()}
+});
+const setMode=m=>{mode=m;$("m-now").setAttribute("aria-pressed",String(m==="now"));$("m-to").setAttribute("aria-pressed",String(m==="to"));draw()};
+$("m-now").onclick=()=>setMode("now");$("m-to").onclick=()=>setMode("to");
+DIMS.forEach(d=>{const t=$("n-"+d.id);t.value=st.note[d.id]||"";t.addEventListener("input",()=>{st.note[d.id]=t.value;save()})});
+$("copy").onclick=async()=>{
+    const sel=DIMS.filter(d=>st.now[d.id]||st.to[d.id]);
+  const ord=sel.filter(d=>st.now[d.id]&&st.to[d.id]).sort((x,y)=>Math.abs(st.to[y.id]-st.now[y.id])-Math.abs(st.to[x.id]-st.now[x.id]));
+  const lines=["I miei dilemmi: "+(ord.length?ord.slice(0,4).map(d=>d.short+" "+Math.abs(st.to[d.id]-st.now[d.id])).join(", "):"nessuno segnato"),"(dilemmi del lavoro manageriale secondo Mintzberg; scala 1 polo di sinistra – 4 polo di destra; agio = dove sto bene, lavoro = dove mi porta di solito il lavoro)"];
+  sel.forEach(d=>{lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): agio ${st.now[d.id]||"—"}, lavoro ${st.to[d.id]||"—"}`+(st.note[d.id]?`. Che cosa mi frena: ${st.note[d.id].trim()}`:""))});
+  lines.push($("verdict").textContent);
+  const txt=lines.join("\n");
+  try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo."}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}
+};
+$("reset").onclick=()=>{st={now:{},to:{},note:{}};DIMS.forEach(d=>$("n-"+d.id).value="");save();$("ok").textContent="";draw()};
+const ro=new ResizeObserver(lines);ro.observe(chart);
+draw();
+}
+</script>
+</body>
+</html>
