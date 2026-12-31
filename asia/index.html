@@ -13,6 +13,11 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.logos{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px}
+.logos .w{display:flex;align-items:center;justify-content:center;gap:28px}
+.logos img{height:56px;width:auto;display:block}
+.logos .sep{width:2px;height:40px;background:var(--line)}
+@media(max-width:640px){.logos img{height:46px}.logos .w{gap:20px}}
 .top{background:var(--deep);color:#fff;padding:30px 20px 34px}
 .w{max-width:960px;margin:auto}
 .brand{font-weight:800;letter-spacing:.08em;color:var(--rose);font-size:15px}
@@ -41,8 +46,9 @@ h2{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 </style>
 </head>
 <body>
+<div class="logos"><div class="w"><img src="img/logo-stoa.png" alt="Stoà"><span class="sep" aria-hidden="true"></span><img src="img/logo-asia.png" alt="ASIA Napoli"></div></div>
 <header class="top"><div class="w">
-  <div class="brand">STOÀ</div>
+  <div class="brand">STOÀ · ASIA NAPOLI</div>
   <h1>Percorso manageriale per i quadri di ASIA Napoli</h1>
   <p>Tutto quello che serve tra un'aula e l'altra, in un solo posto: il coach virtuale del percorso, gli specialisti, gli strumenti di analisi e le due bacheche comuni alle tre edizioni del corso.</p>
 </div></header>
