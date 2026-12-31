@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I dilemmi del lavoro manageriale</title>
-<meta name="claude:search" content="Strumento interattivo di autodiagnosi sui dieci dilemmi del lavoro manageriale di Mintzberg: per ciascuno si segna dove il quadro si sente a suo agio e dove il lavoro di solito lo porta, e si legge lo scarto. Toni crimson su fondo carta.">
+<meta name="claude:search" content="Strumento interattivo di autodiagnosi sui dieci dilemmi del lavoro manageriale di Mintzberg: per ciascuno si segna dove il quadro riesce a operare e come dovrebbe operare nel nuovo modello di management, poi si indicano le cause ipotizzate dello scarto, personali od organizzative. Toni crimson su fondo carta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}
 <header class="top"><div class="w">
   <small>Stoà · Percorso manageriale quadri ASIA Napoli</small>
   <h1>I dilemmi del tuo lavoro manageriale</h1>
-  <p>Henry Mintzberg descrive il lavoro del manager come una serie di dilemmi che non si risolvono una volta per tutte: si gestiscono, scegliendo ogni volta dove stare tra due poli, ciascuno con il suo prezzo. Per ogni dilemma segna dove ti trovi a tuo agio, cioè come lavoreresti se potessi scegliere, e dove ti porta di solito il lavoro. Lo scarto tra i due segni ti dice dove fai più fatica.</p>
+  <p>Henry Mintzberg descrive il lavoro del manager come una serie di dilemmi che non si risolvono una volta per tutte: si gestiscono, scegliendo ogni volta dove stare tra due poli, ciascuno con il suo prezzo. Per ogni dilemma segna dove riesci a operare oggi, la posizione in cui ti trovi a tuo agio, e come dovresti operare nel nuovo modello di management di ASIA. Dove c'è uno scarto, indica le cause che ipotizzi: alcune dipendono da te, altre dall'organizzazione.</p>
 </div></header>
 
 <style>
@@ -66,17 +66,23 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 .cell.now,.cell.to{color:transparent}
 .info{position:relative;z-index:3;grid-column:1/-1;background:var(--pale);border-radius:12px;padding:12px 14px;font-size:15px}
 .info[hidden]{display:none}
-.note{grid-column:1/-1;position:relative;z-index:3}
-.note textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fdfbfa}
-@media(max-width:640px){.mode{gap:8px;padding:8px}.mode span{display:none}.tog{flex:1;justify-content:center;font-size:14px;padding:8px 10px}.chart svg.lines{display:none}.row{grid-template-columns:1fr;gap:8px}.pole.l{text-align:left}.scale{justify-content:space-between}.cell{width:52px;height:52px}.pole.r{text-align:right}}
+.causes{grid-column:1/-1;position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;background:#fdfbfa;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.causes[hidden]{display:none}
+.cq{grid-column:1/-1;margin:0 0 4px;font-weight:700;font-size:15px}
+.cg{display:flex;flex-direction:column;gap:2px}
+.cg b{font-size:13px;letter-spacing:.03em;color:var(--acc);text-transform:uppercase;margin-bottom:2px}
+.cg label{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.3;padding:5px 0;cursor:pointer}
+.cg input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.causes textarea{grid-column:1/-1;margin-top:6px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fdfbfa}
+@media(max-width:640px){.mode{gap:8px;padding:8px}.mode span{display:none}.tog{flex:1;justify-content:center;font-size:14px;padding:8px 10px}.chart svg.lines{display:none}.row{grid-template-columns:1fr;gap:8px}.pole.l{text-align:left}.scale{justify-content:space-between}.cell{width:52px;height:52px}.pole.r{text-align:right}.causes{grid-template-columns:1fr}}
 </style>
 <main>
-  <p class="hint top-hint">Nessun polo è migliore dell'altro: 1 = tutto verso il polo di sinistra, 4 = tutto verso quello di destra. Tocca un cerchio per segnarlo, toccalo di nuovo per toglierlo. Pensa alle ultime settimane di lavoro.</p>
+  <p class="hint top-hint">Nessun polo è migliore dell'altro: 1 = tutto verso il polo di sinistra, 4 = tutto verso quello di destra. Tocca un cerchio per segnarlo, toccalo di nuovo per toglierlo. Per «dove riesco a operare» pensa alle ultime settimane; per «come dovrei operare» pensa a ciò che il nuovo modello di ASIA chiede a un quadro come te.</p>
   <div class="wrap">
   <div class="mode" role="group" aria-label="Che cosa stai segnando">
     <span>Stai segnando:</span>
-    <button class="tog" id="m-now" aria-pressed="true"><i class="dot-now"></i>Dove sto a mio agio</button>
-    <button class="tog t2" id="m-to" aria-pressed="false"><i class="dot-to"></i>Dove mi porta il lavoro</button>
+    <button class="tog" id="m-now" aria-pressed="true"><i class="dot-now"></i>Dove riesco a operare</button>
+    <button class="tog t2" id="m-to" aria-pressed="false"><i class="dot-to"></i>Come dovrei operare</button>
   </div>
   <div class="chart" id="chart"><svg class="lines" id="lines" aria-hidden="true"></svg></div>
   </div>
@@ -100,13 +106,13 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 </style>
   <section class="res">
     <div class="card">
-      <h2>Dove il lavoro ti allontana dalla tua zona di agio</h2>
+      <h2>Lo scarto tra come operi e come dovresti operare</h2>
       <div id="gaps"></div>
       <p class="big" id="verdict"></p>
     </div>
     <div class="card">
       <h2>Porta il profilo nel percorso</h2>
-      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci: che cosa ti costa quello scarto, e che cosa servirebbe per ridurlo. Se il docente lo chiede, portalo sulla Bacheca delle idee del tuo gruppo, nella colonna indicata in aula: la prima riga diventa il titolo del post. Nessun dato viene inviato da questa pagina.</p>
+      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci: sulle cause che dipendono da te potete lavorare insieme; quelle che dipendono dall'organizzazione meritano di arrivare a chi può cambiarle. Se il docente lo chiede, porta il risultato sulla Bacheca delle idee del tuo gruppo, nella colonna indicata in aula. Nessun dato viene inviato da questa pagina.</p>
       <div class="acts"><button class="btn" id="copy">Copia il risultato</button><button class="btn s" id="reset">Ricomincia</button></div>
       <div class="ok" id="ok" role="status"></div>
     </div>
@@ -126,9 +132,11 @@ const DIMS=[{g:"",id:"veloce",name:"Velocità",sul:"sulla velocità",short:"velo
 {g:"",id:"rassicurare",name:"Sicurezza e complessità",sul:"tra rassicurazione e complessità",short:"rassicurare",l:"Rassicurare",le:"semplificare, dare certezze",r:"Mostrare la complessità",re:"dire quanto è incerto",info:"Dare sicurezza senza presunzione, sapendo quanto la situazione è incerta. La squadra ha bisogno di un capo che trasmetta fiducia e indicazioni chiare; ma semplificare troppo, o promettere ciò che non dipende da noi, fa perdere credibilità quando le cose vanno diversamente."},
 {g:"",id:"tempestivo",name:"Tempismo",sul:"sul tempismo",short:"tempismo",l:"Tempestivo",le:"agire subito",r:"Riflessivo",re:"aspettare di capire",info:"Agire con tempestività senza anticipare troppo. Muoversi subito evita che i problemi crescano; aspettare permette di capire meglio e non sprecare energie su falsi allarmi. Il costo dell'uno è l'errore per fretta, quello dell'altro è arrivare tardi."},
 {g:"",id:"cambiamento",name:"Cambiamento e stabilità",sul:"tra cambiamento e stabilità",short:"cambiamento",l:"Cambiare",le:"promuovere il nuovo",r:"Stabilizzare",re:"garantire continuità",info:"Promuovere il cambiamento quando l'organizzazione ha bisogno anche di continuità. Un'azienda che rinnova il suo modello chiede ai quadri di portare novità; ma il servizio deve uscire ogni giorno, senza interruzioni. Chi spinge troppo sul nuovo rischia di destabilizzare; chi difende solo la continuità rischia di frenare."}];
-const KEY="stoa-dilemmi-mintzberg-asia";
-let st={now:{},to:{},note:{}},mode="now";
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.now)st=Object.assign(st,s)}catch(e){}
+const KEY="stoa-dilemmi-mintzberg-asia-v2";
+const CAUSES={me:[["comp","mi mancano competenze o metodo"],["abit","abitudine, mi viene naturale così"],["att","attitudine o carattere"],["fid","non mi fido abbastanza di altri o di me"]],org:[["tempo","tempo e carichi di lavoro"],["ris","risorse, mezzi, persone"],["reg","regole, procedure, autorizzazioni"],["info","informazioni che non arrivano"],["capi","richieste dei capi o della cultura aziendale"],["coll","collaboratori non ancora pronti"]]};
+const CL={};Object.values(CAUSES).flat().forEach(([k,t])=>CL[k]=t);
+let st={now:{},to:{},note:{},cause:{}},mode="now";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.now)st=Object.assign(st,s);st.cause=st.cause||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -140,12 +148,17 @@ chart.insertAdjacentHTML("beforeend",DIMS.map(d=>`${d.g?`<div class="grp">${d.g}
   <div class="scale" role="group" aria-label="${d.name}, da 1 ${d.l} a 4 ${d.r}">${[1,2,3,4].map(v=>`<button type="button" class="cell" data-d="${d.id}" data-v="${v}" aria-label="${d.name}: ${v}"><span class="m a"></span><span class="m b"></span>${v}</button>`).join("")}</div>
   <div class="pole r"><strong>${d.r}</strong><em>${d.re}</em></div>
   <div class="info" id="i-${d.id}" hidden>${d.info}</div>
-  <div class="note"><textarea id="n-${d.id}" placeholder="Che cosa ti tiene lontano dalla tua zona di agio? (facoltativo, senza nomi)" aria-label="Nota su ${d.name}"></textarea></div>
+  <div class="causes" id="c-${d.id}" hidden><p class="cq">C'è uno scarto: a che cosa lo attribuisci? Puoi segnare più cause.</p>
+   <div class="cg"><b>Dipende da me</b>${CAUSES.me.map(([k,t])=>`<label><input type="checkbox" data-c="${d.id}" value="${k}"> ${t}</label>`).join("")}</div>
+   <div class="cg"><b>Dipende dall'organizzazione</b>${CAUSES.org.map(([k,t])=>`<label><input type="checkbox" data-c="${d.id}" value="${k}"> ${t}</label>`).join("")}</div>
+   <textarea id="n-${d.id}" placeholder="Un esempio o un'altra causa (facoltativo, senza nomi)" aria-label="Nota su ${d.name}"></textarea></div>
  </div>`).join(""));
 
 function draw(){
   document.querySelectorAll(".cell").forEach(c=>{const d=c.dataset.d,v=+c.dataset.v;c.classList.toggle("now",st.now[d]===v);c.classList.toggle("to",st.to[d]===v);
     c.setAttribute("aria-pressed",String((mode==="now"?st.now[d]:st.to[d])===v))});
+  DIMS.forEach(d=>{const a=st.now[d.id],b=st.to[d.id],box=$("c-"+d.id);const show=!!(a&&b&&a!==b);if(box.hidden===show){box.hidden=!show}
+    box.querySelectorAll("input").forEach(i=>i.checked=(st.cause[d.id]||[]).includes(i.value))});
   lines();gaps();
 }
 function lines(){
@@ -160,14 +173,17 @@ function gaps(){
   let html="",maxg=-1,maxd=null,done=0;
   DIMS.forEach(d=>{const a=st.now[d.id],b=st.to[d.id];if(a&&b){done++;const g=b-a;if(Math.abs(g)>maxg){maxg=Math.abs(g);maxd=d}
     const lo=Math.min(a,b),hi=Math.max(a,b);
-    html+=`<div class="gap"><span>${d.name}: agio ${a}, lavoro ${b}</span><span class="v">${g>0?"+":""}${g}</span><div class="bar"><i style="left:${(lo-1)/3*100}%;width:${Math.max((hi-lo)/3*100,1.5)}%"></i></div></div>`}
-    else html+=`<div class="gap"><span>${d.name}: ${a?"agio "+a:"agio —"}, ${b?"lavoro "+b:"lavoro —"}</span><span class="v">·</span></div>`});
+    html+=`<div class="gap"><span>${d.name}: riesco ${a}, dovrei ${b}</span><span class="v">${g>0?"+":""}${g}</span><div class="bar"><i style="left:${(lo-1)/3*100}%;width:${Math.max((hi-lo)/3*100,1.5)}%"></i></div></div>`}
+    else html+=`<div class="gap"><span>${d.name}: ${a?"riesco "+a:"riesco —"}, ${b?"dovrei "+b:"dovrei —"}</span><span class="v">·</span></div>`});
   $("gaps").innerHTML=html;
   const big=DIMS.filter(d=>st.now[d.id]&&st.to[d.id]&&Math.abs(st.to[d.id]-st.now[d.id])>=2).length;
-  $("verdict").textContent=done<3?"Segna i due punti su almeno tre dilemmi per vedere dove il lavoro ti allontana dalla tua zona di agio.":
-    maxg===0?"Sui dilemmi che hai segnato il lavoro ti chiede di stare dove stai a tuo agio. Una buona notizia, oppure un segnale che la zona di agio non viene mai messa alla prova: chiediti quale delle due.":
-    `La tensione più forte è ${maxd.sul}: il lavoro ti porta verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.r:maxd.l}», tu staresti più a tuo agio verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.l:maxd.r}».`+(big>1?` Gli scarti ampi (2 o più) sono ${big}.`:"")+(done<10?` Hai segnato ${done} dilemmi su 10.`:"");
+  let me=0,org=0;DIMS.forEach(d=>{const a=st.now[d.id],b=st.to[d.id];if(a&&b&&a!==b)(st.cause[d.id]||[]).forEach(k=>{CAUSES.me.some(x=>x[0]===k)?me++:org++})});
+  const cz=me+org===0?"":me>org?` Tra le cause che hai indicato prevalgono quelle che dipendono da te (${me} contro ${org}): è il terreno su cui puoi lavorare da subito.`:org>me?` Tra le cause che hai indicato prevalgono quelle organizzative (${org} contro ${me}): meritano di arrivare a chi può cambiarle.`:` Le cause che hai indicato si dividono a metà tra te e l'organizzazione (${me} e ${org}).`;
+  $("verdict").textContent=done<3?"Segna i due punti su almeno tre dilemmi per vedere dove si concentra lo scarto.":
+    maxg===0?"Sui dilemmi che hai segnato operi già come il nuovo modello ti chiede. Chiediti se è davvero così o se quei dilemmi non sono ancora stati messi alla prova.":
+    `Lo scarto più ampio è ${maxd.sul}: riesci a operare più verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.l:maxd.r}», il nuovo modello ti chiederebbe di spostarti verso «${st.to[maxd.id]>st.now[maxd.id]?maxd.r:maxd.l}».`+(big>1?` Gli scarti ampi (2 o più) sono ${big}.`:"")+cz+(done<10?` Hai segnato ${done} dilemmi su 10.`:"");
 }
+document.addEventListener("change",e=>{const i=e.target.closest("input[data-c]");if(!i)return;const d=i.dataset.c;let a=st.cause[d]||[];a=i.checked?[...new Set([...a,i.value])]:a.filter(x=>x!==i.value);st.cause[d]=a;save();gaps()});
 document.addEventListener("click",e=>{
   const c=e.target.closest(".cell");
   if(c){const d=c.dataset.d,v=+c.dataset.v;st[mode][d]=st[mode][d]===v?undefined:v;save();draw();return}
@@ -180,14 +196,15 @@ DIMS.forEach(d=>{const t=$("n-"+d.id);t.value=st.note[d.id]||"";t.addEventListen
 $("copy").onclick=async()=>{
     const sel=DIMS.filter(d=>st.now[d.id]||st.to[d.id]);
   const ord=sel.filter(d=>st.now[d.id]&&st.to[d.id]).sort((x,y)=>Math.abs(st.to[y.id]-st.now[y.id])-Math.abs(st.to[x.id]-st.now[x.id]));
-  const lines=["I miei dilemmi: "+(ord.length?ord.slice(0,4).map(d=>d.short+" "+Math.abs(st.to[d.id]-st.now[d.id])).join(", "):"nessuno segnato"),"(dilemmi del lavoro manageriale secondo Mintzberg; scala 1 polo di sinistra – 4 polo di destra; agio = dove sto bene, lavoro = dove mi porta di solito il lavoro)"];
-  sel.forEach(d=>{lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): agio ${st.now[d.id]||"—"}, lavoro ${st.to[d.id]||"—"}`+(st.note[d.id]?`. Che cosa mi frena: ${st.note[d.id].trim()}`:""))});
+  const lines=["I miei scarti: "+(ord.length?ord.filter(d=>st.now[d.id]!==st.to[d.id]).slice(0,4).map(d=>d.short+" "+Math.abs(st.to[d.id]-st.now[d.id])).join(", ")||"nessuno":"nessuno segnato"),"(dilemmi del lavoro manageriale secondo Mintzberg; scala 1 polo di sinistra – 4 polo di destra; riesco = dove riesco a operare oggi, dovrei = come dovrei operare nel nuovo modello di management di ASIA)"];
+  sel.forEach(d=>{const cs=st.now[d.id]&&st.to[d.id]&&st.now[d.id]!==st.to[d.id]?(st.cause[d.id]||[]):[];const m=cs.filter(k=>CAUSES.me.some(x=>x[0]===k)).map(k=>CL[k]),o=cs.filter(k=>CAUSES.org.some(x=>x[0]===k)).map(k=>CL[k]);
+    lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): riesco ${st.now[d.id]||"—"}, dovrei ${st.to[d.id]||"—"}`+(m.length?`. Dipende da me: ${m.join("; ")}`:"")+(o.length?`. Dipende dall'organizzazione: ${o.join("; ")}`:"")+(st.note[d.id]&&cs.length+1?(st.note[d.id].trim()?`. Esempio: ${st.note[d.id].trim()}`:""):""))});
   lines.push($("verdict").textContent);
   const txt=lines.join("\n");
   try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo."}
   catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}
 };
-$("reset").onclick=()=>{st={now:{},to:{},note:{}};DIMS.forEach(d=>$("n-"+d.id).value="");save();$("ok").textContent="";draw()};
+$("reset").onclick=()=>{st={now:{},to:{},note:{},cause:{}};DIMS.forEach(d=>$("n-"+d.id).value="");save();$("ok").textContent="";draw()};
 const ro=new ResizeObserver(lines);ro.observe(chart);
 draw();
 }
