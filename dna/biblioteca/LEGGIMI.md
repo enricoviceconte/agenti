@@ -1,6 +1,6 @@
 # Biblioteca dei coach · Stoà
 
-Un coach per ogni lezione, consegnato ai partecipanti a fine giornata con un QR. Struttura del DNA, derivata da quella dei coach Making Tomorrow e adattata a un pubblico di manager:
+Un coach per corso o per blocco di giornate (scelta di dicembre 2026: un unico coach di percorso per le prime due giornate ASIA, invece di un coach per giornata), consegnato ai partecipanti a fine giornata con un QR. Struttura del DNA, derivata da quella dei coach Making Tomorrow e adattata a un pubblico di manager:
 
 IDENTITÀ · MISSIONE · A CHI PARLI · CONTESTO AZIENDALE (blocco comune) · AMBITI DI CONOSCENZA · METODO · CON CHI È ALLE PRIME ARMI · FONTI E APPROFONDIMENTI · SICUREZZA E LIMITI · DURATA DELLA SESSIONE · FORMATO · CHIUSURA E REPORT (con il link alla scheda e ai materiali) · PDF DEL REPORT · APERTURA · (in fondo) MATERIALE DELLA LEZIONE.
 
@@ -8,8 +8,7 @@ Regole comuni: aula protetta (niente voti), nessun dato personale o riservato, r
 
 | Coach | Corso | Lezione | Stato |
 |---|---|---|---|
-| Linking Pin | ASIA Napoli · Percorso manageriale quadri | 1ª giornata · dalla strategia all'esecuzione | v0.3 pilota |
-| (da scrivere) | ASIA Napoli · Percorso manageriale quadri | 2ª giornata · processi, progetti, RACI | in preparazione |
+| Coach di percorso | ASIA Napoli · Percorso manageriale quadri | prime due giornate (unico coach di percorso) | v1.0 pilota |
 | (da scrivere) | EAV · Leadership Performance | Modulo 1 | in preparazione |
 
 ## Regole di lunghezza e di contenuto
