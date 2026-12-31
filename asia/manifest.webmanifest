@@ -1,0 +1,19 @@
+{
+  "name": "Percorso quadri ASIA · Stoà",
+  "short_name": "Quadri ASIA",
+  "description": "Il percorso manageriale per i quadri di ASIA Napoli con Stoà: coach Job, specialisti, strumenti di analisi, dispense e bacheche.",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4f2",
+  "theme_color": "#4a0f19",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
