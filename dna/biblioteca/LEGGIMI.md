@@ -8,7 +8,7 @@ Regole comuni: aula protetta (niente voti), nessun dato personale o riservato, r
 
 | Coach | Corso | Lezione | Stato |
 |---|---|---|---|
-| Coach di percorso | ASIA Napoli · Percorso manageriale quadri | prime due giornate (unico coach di percorso) | v1.0 pilota |
+| Coach di percorso | ASIA Napoli · Percorso manageriale quadri | prime due giornate (unico coach di percorso) | v1.1 pilota |
 | (da scrivere) | EAV · Leadership Performance | Modulo 1 | in preparazione |
 
 ## Regole di lunghezza e di contenuto
