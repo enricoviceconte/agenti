@@ -8,7 +8,9 @@ Regole comuni: aula protetta (niente voti), nessun dato personale o riservato, r
 
 | Coach | Corso | Lezione | Stato |
 |---|---|---|---|
-| Coach di percorso | ASIA Napoli · Percorso manageriale quadri | prime due giornate (unico coach di percorso) | v1.1 pilota |
+| Massimo | ASIA Napoli · Percorso manageriale quadri | coach di percorso (prime due giornate, estendibile al corso) | v2.0 pilota |
+| Elisa | ASIA Napoli | specialista di performance management e sistemi premianti (dal capitolo Egea) | v0.1 bozza |
+| Egidio Secondo | ASIA Napoli, EAV | specialista di lean thinking, avatar dell'ing. Egidio Napoli (con consenso); taglio A Modig-Åhlström / B Womack-Jones da scegliere | v0.1 bozza |
 | (da scrivere) | EAV · Leadership Performance | Modulo 1 | in preparazione |
 
 ## Regole di lunghezza e di contenuto
@@ -19,3 +21,7 @@ Regole comuni: aula protetta (niente voti), nessun dato personale o riservato, r
 - **Citazioni dei dirigenti:** solo frasi testuali approvate, tra virgolette e attribuite. Tutto il resto come parole chiave.
 - **Link:** sono per il partecipante, non per il modello (che non li apre in modo affidabile). Il coach li scrive per intero a fine sessione. Slide e dispense in PDF sotto `biblioteca/materiali/<coach>/`, meno di 15–20 MB per file; reel su YouTube «non in elenco»; nessuna scena di film.
 - **Permessi:** il repository è pubblico. Contesto aziendale, slide, dispense e reel con contenuti del cliente si pubblicano solo dopo il via libera scritto del cliente.
+
+
+## Coach di percorso e specialisti (31 dic 2026)
+Massimo tiene un DNA snello: tesi del docente, riferimenti d'autore in tre righe (Mintzberg «Managing», Birkinshaw «Reinventare il management», Kotter «Accelerate», BCG «Smart Simplicity»), chiavi di lettura degli strumenti interattivi, rimando agli specialisti. Gli specialisti si usano in chat separate e rimandano a Massimo per i temi generali.
