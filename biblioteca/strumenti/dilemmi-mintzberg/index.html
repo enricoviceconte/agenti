@@ -103,6 +103,7 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 .btn.s{background:var(--pale);color:var(--acc2)}
 .ok{color:var(--acc);font-weight:700;font-size:14px;min-height:20px}
 .foot{margin-top:26px;color:var(--muted);font-size:14px}
+.card a{color:var(--acc);font-weight:700}
 </style>
   <section class="res">
     <div class="card">
@@ -112,7 +113,7 @@ main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
     </div>
     <div class="card">
       <h2>Porta il profilo nel percorso</h2>
-      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci: sulle cause che dipendono da te potete lavorare insieme; quelle che dipendono dall'organizzazione meritano di arrivare a chi può cambiarle. Poi portalo sulla Bacheca delle idee del tuo gruppo, nella colonna «I miei dilemmi»: la prima riga diventa il titolo del post. Nessun dato viene inviato da questa pagina.</p>
+      <p>Copia il risultato e incollalo nella chat di Massimo, il coach del percorso, per ragionarci: sulle cause che dipendono da te potete lavorare insieme; quelle che dipendono dall'organizzazione meritano di arrivare a chi può cambiarle. Poi portalo sulla <a href="https://padlet.com/enricoviceconte/bacheca-delle-analisi-quadri-asia-s126wfsjjtcbgiyl9dwm" target="_blank" rel="noopener">Bacheca delle analisi</a>, comune ai tre gruppi, nella colonna «I miei dilemmi»: la prima riga diventa il titolo del post, e ricordati di scegliere il tuo gruppo. Nessun dato viene inviato da questa pagina.</p>
       <div class="acts"><button class="btn" id="copy">Copia il risultato</button><button class="btn s" id="reset">Ricomincia</button></div>
       <div class="ok" id="ok" role="status"></div>
     </div>
@@ -201,7 +202,7 @@ $("copy").onclick=async()=>{
     lines.push(`- ${d.name} (${d.l} ↔ ${d.r}): riesco ${st.now[d.id]||"—"}, dovrei ${st.to[d.id]||"—"}`+(m.length?`. Dipende da me: ${m.join("; ")}`:"")+(o.length?`. Dipende dall'organizzazione: ${o.join("; ")}`:"")+(st.note[d.id]&&cs.length+1?(st.note[d.id].trim()?`. Esempio: ${st.note[d.id].trim()}`:""):""))});
   lines.push($("verdict").textContent);
   const txt=lines.join("\n");
-  try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo o nella colonna «I miei dilemmi» della bacheca."}
+  try{await navigator.clipboard.writeText(txt);$("ok").textContent="Copiato: ora incollalo nella chat di Massimo o nella colonna «I miei dilemmi» della Bacheca delle analisi."}
   catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="Copiato."}catch(_){$("ok").textContent="Copia non riuscita: seleziona il testo a mano."}ta.remove()}
 };
 $("reset").onclick=()=>{st={now:{},to:{},note:{},cause:{}};DIMS.forEach(d=>$("n-"+d.id).value="");save();$("ok").textContent="";draw()};
